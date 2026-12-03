@@ -1,5 +1,7 @@
-# 当前实验
+# Project reports · 项目文档
 
-当前训练集为 2011–2014 全部及 2015 前半段，共 33,041 条；测试集为 2015 后半段 3,692 条。结果位于 results/expanded-s276/，网站源码位于 website/。采用 configs/fixed_models.json 中既定参数和特征，当前轮无验证集。
+[Final bilingual write-up / 中英文正式说明](group3_final_bilingual.html) · [Presentation and oral exam guide / 汇报与口试提纲](../docs/course_alignment.md) · [Experiment guide / 实验方法](../docs/methodology.md)
 
-旧轮训练结果及展示已按用户要求移除。主入口与复现方式见根 README.md。
+The [progress briefing](group3_bilingual_briefing.html) records the earlier project stage. For the final comparisons and seed results, use the final write-up and the experiment guide.
+
+[阶段简报](group3_bilingual_briefing.html)保留了早期实验进展。最终比较与不同种子的结果请参阅正式说明与实验方法。

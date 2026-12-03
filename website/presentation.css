@@ -1,0 +1,93 @@
+.talk { --ink:#152b41; --muted:#476076; --line:#ccd8e1; --aqua:#16695e; --light:#f4f8fa; background:#0c1928; color:var(--ink); line-height:1.32; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; }
+.talk-shell { height:100vh; height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+.talk-bar,.talk-nav { padding:.7rem clamp(1rem,4.5vw,5rem); display:flex; align-items:center; justify-content:space-between; gap:1rem; color:#e6eef5; }
+.talk-bar { border-bottom:1px solid #374754; }
+.talk-bar a,.talk-bar button,.talk-bar select,.talk-nav button { font:inherit; font-size:.95rem; }
+.talk-bar a { font-weight:650; }
+.talk-bar select,.talk-bar button,.talk-nav button { cursor:pointer; border:1px solid #536575; background:#15283a; color:#f1f5f8; padding:.38rem .8rem; border-radius:.42rem; }
+.talk-bar .tools,.paging { display:flex; gap:.75rem; align-items:center; }
+.course { font-size:.9rem; letter-spacing:.055em; color:#d0dae3; }
+.course span { margin:0 .45rem; color:#8698aa; }
+.talk main { background:#f6f9fb; min-height:0; overflow-y:auto; display:flex; flex-direction:column; }
+.talk .sheet { width:min(100%,94rem); margin:auto; padding:clamp(1.2rem,3.8vh,3rem) clamp(1.3rem,5.5vw,6rem); }
+.talk h1,.talk h2,.talk p,.talk figure { margin:0; }
+.talk h1 { font-size:clamp(2.05rem,min(4.1vw,6.8vh),4.8rem); font-weight:730; letter-spacing:-.052em; line-height:1.04; color:inherit; }
+.talk .section-name { color:var(--aqua); font-weight:700; font-size:clamp(.94rem,1.35vw,1.25rem); margin:0 0 .7rem; }
+.talk .lede { color:var(--muted); margin:.85rem 0 0; max-width:85ch; font-size:clamp(1.05rem,min(1.72vw,3.05vh),1.7rem); line-height:1.4; }
+.talk .content { margin-top:clamp(1rem,3.7vh,3rem); font-size:clamp(1rem,min(1.66vw,2.9vh),1.55rem); }
+.talk h2 { font-size:clamp(1.12rem,min(2.05vw,3.55vh),2rem); letter-spacing:-.03em; }
+.talk .caption { color:var(--muted); font-size:clamp(.96rem,min(1.37vw,2.55vh),1.3rem); line-height:1.4; margin-top:1rem; }
+.talk main.cover { color:#fff; background:radial-gradient(ellipse at 98% 5%,#234358 0%,transparent 55%),#102234; }
+.talk .cover h1 { max-width:16ch; font-size:clamp(2.8rem,min(6.8vw,11vh),7.2rem); }
+.talk .cover .section-name { color:#86d9cc; }
+.talk .cover .lede { color:#e1ebf5; max-width:74ch; }
+.talk .cover .authors-line { font-size:clamp(.95rem,1.32vw,1.3rem); color:#b8cedb; margin-top:1.7rem; }
+.talk .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.3rem; }
+.talk .step { border-top:3px solid var(--aqua); padding-top:.7rem; }
+.talk .step p { margin-top:.45rem; color:var(--muted); line-height:1.4; }
+.talk .cover .step { border-color:#76cec1; }
+.talk .cover .step p { color:#c8dbe6; }
+.talk .diagram { background:#12283c; border-radius:.85rem; color:#f4f8fa; padding:1rem .6rem; }
+.talk .diagram .turbine-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; gap:.5rem; }
+.talk .diagram .turbine-stage { text-align:left; padding:0 .65rem; }
+.talk .diagram .machine { height:clamp(2.4rem,8vh,5.5rem); margin:0 0 .6rem; }
+.talk .diagram .rotor { width:2.2rem; height:2.2rem; }
+.talk .diagram .rotor:after { inset:.57rem; }
+.talk .diagram .flame { height:1.9rem; width:1rem; }
+.talk .diagram .turbine-stage b { font-size:clamp(.96rem,1.6vw,1.5rem); }
+.talk .diagram .turbine-stage small { font-size:clamp(.88rem,1.25vw,1.18rem); line-height:1.4; }
+.talk .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.3rem,5vw,5rem); }
+.talk .grid2 h2,.talk .rows { margin-bottom:.6rem; }
+.talk .rows { border-top:1px solid var(--line); }
+.talk .rows p { padding:.48rem 0; border-bottom:1px solid var(--line); display:flex; gap:1rem; justify-content:space-between; }
+.talk .rows strong { font-variant-numeric:tabular-nums; }
+.talk .smalltext,.talk .metric-text { color:var(--muted); line-height:1.4; }
+.talk .metric-text+p { margin-top:.65rem; }
+.talk .mark { background:#dcefe9; color:#174f47; padding:.08em .3em; border-radius:.2em; }
+.talk .legend-row { display:flex; align-items:center; flex-wrap:wrap; gap:.75em 1.3em; margin-bottom:.7rem; color:var(--muted); }
+.talk .swatch { display:inline-block; width:.9em; height:.6em; background:#839db3; margin-right:.35em; }
+.talk .swatch.test,.talk .chart-bar.test { background:var(--aqua); }
+.talk .chart-row { display:grid; grid-template-columns:minmax(8rem,15.5rem) minmax(0,1fr); align-items:center; gap:.9rem; padding:.35rem 0; border-top:1px solid var(--line); }
+.talk .chart-pair { display:flex; flex-direction:column; gap:.18rem; }
+.talk .chart-value { display:grid; grid-template-columns:1fr 4.3em; align-items:center; gap:.7rem; font-variant-numeric:tabular-nums; font-size:.92em; }
+.talk .chart-value b { font-weight:600; }
+.talk .chart-bar { display:block; background:#839db3; border-radius:0 .15rem .15rem 0; height:.55em; }
+.talk .step .keyval { display:block; font-size:clamp(1.8rem,3.6vw,3.8rem); color:var(--aqua); font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.05em; margin:.35rem 0; }
+.talk table { width:100%; font-size:clamp(1rem,min(1.66vw,3vh),1.55rem); margin:0; }
+.talk td,.talk th { padding:.27em .62em; border-color:var(--line); }
+.talk td:first-child,.talk th:first-child { white-space:normal; }
+.talk th { font-size:.82em; color:var(--muted); }
+.talk tr.selected { background:#dcefe9; color:#124c45; font-weight:700; }
+.talk .final-note { padding: .75rem 0 0; }
+.talk .last-links { display:flex; flex-wrap:wrap; gap:1.2rem; margin-top:1.35rem; }
+.talk .last-links a { color:var(--aqua); text-decoration:underline; text-underline-offset:.22em; font-weight:600; }
+.talk-nav { border-top:1px solid #334555; }
+.talk-nav #progress { display:flex; align-items:center; gap:.32rem; }
+.talk-nav #progress button { border:0; border-radius:0; background:none; padding:.65rem .07rem; }
+.talk-nav #progress button::after { content:""; display:block; background:#586c7b; width:clamp(.85rem,2.8vw,2.9rem); height:4px; border-radius:4px; }
+.talk-nav #progress button[aria-current="step"]::after { background:#88e0d4; }
+.talk-nav #next { background:#d5eee8; color:#113832; border-color:#d5eee8; }
+.talk-nav button:disabled { opacity:.4; cursor:default; }
+#counter { font-size:.94rem; font-variant-numeric:tabular-nums; }
+@media(max-width:720px) {
+  .course {display:none}
+  .talk .sheet { padding:1.3rem 1rem; }
+  .talk .grid2,.talk .steps { grid-template-columns:1fr; gap:1rem; }
+  .talk .diagram .turbine-flow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .talk .chart-row { grid-template-columns:7.1rem 1fr; gap:.6rem; }
+  .talk #progress { gap:.09rem; }
+  .talk .paging { gap:.4rem; }
+  .talk .paging button { padding:.4rem .6rem; }
+  .talk .tools { gap:.45rem; }
+  .talk table { font-size:1rem; }
+  .talk td,.talk th { padding:.43em .24em; }
+}
+.talk .chart-menu { display:flex; align-items:center; gap:.65rem; margin-bottom:.65rem; font-size:clamp(.96rem,1.35vw,1.3rem); }
+.talk .chart-menu select { max-width:100%; color:var(--ink); border:1px solid #8196a6; padding:.3rem .5rem; border-radius:.35rem; background:white; }
+@media(max-width:365px) {
+  .talk-bar,.talk-nav { gap:.45rem; padding-inline:.65rem; }
+  .talk-nav #progress button::after { width:.68rem; }
+}
+@media(max-width:400px) {
+  .talk .chart-menu { align-items:flex-start; flex-direction:column; gap:.2rem; }
+}
