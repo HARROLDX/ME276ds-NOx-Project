@@ -152,13 +152,18 @@
     const stage = el("slide");
     document.documentElement.lang = t("en","zh-CN");
     document.title = title+" · "+t("Team 3 presentation","第 3 组汇报");
-    stage.classList.toggle("cover",page===1);
-    stage.innerHTML = '<section class="sheet"><p class="section-name">'+subjects()[page-1]+'</p><h1 id="headline">'+title+'</h1><p class="lede">'+intro+'</p><div class="content">'+content+'</div></section>';
+    stage.classList.toggle("cover", page === 1);
+    stage.classList.toggle("band", page === 3 || page === 5 || page === 7);
+    el("cover-art").hidden = page !== 1;
+    const heading = page === 1
+      ? t('Gas turbine<br><span>NOₓ prediction</span>', '燃气轮机<br><span>NOₓ 排放预测</span>')
+      : title;
+    stage.innerHTML = '<section class="sheet"><p class="section-name '+(page === 1 ? 'eyebrow' : 'kicker')+'">'+subjects()[page-1]+'</p><h1 id="headline">'+heading+'</h1><p class="lede">'+intro+'</p><div class="content">'+content+'</div></section>';
     stage.scrollTop=0;
     el("counter").textContent=page+" / "+slides.length;
     el("prev").disabled=page===1; el("next").disabled=page===slides.length;
     el("prev").textContent=t("Previous","上一页"); el("next").textContent=t("Next","下一页");
-    el("exit").textContent=t("Project site","项目首页");
+    el("exit").querySelector("span").textContent=t("Project site","项目首页");
     el("exit").href=t("index.html","index.html?lang=zh");
     el("progress").parentElement.setAttribute("aria-label",t("Slide navigation","汇报导航"));
     const names=titles();

@@ -3,28 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c1928">
+  <meta name="theme-color" content="#070a11">
   <title>Gas turbine NOₓ prediction · Team 3 presentation</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="presentation.css">
+  <script defer src="particles.js"></script>
   <script defer src="staged-data.js"></script>
   <script defer src="weak-l2-data.js"></script>
   <script defer src="presentation.js"></script>
 </head>
 <body class="talk">
   <div class="talk-shell">
-    <div class="talk-bar">
-      <a id="exit" href="index.html">Project site</a>
+    <header class="talk-bar">
+      <a id="exit" class="brand" href="index.html"><i aria-hidden="true"></i><span>Project site</span></a>
       <span class="course">UC Berkeley <span>/</span> E178 · ME276DS</span>
       <div class="tools">
-        <button type="button" id="fullscreen" hidden>Full screen</button>
+        <button type="button" id="fullscreen" class="pill ghost" hidden>Full screen</button>
         <select id="talk-language" aria-label="Language / 语言"><option value="en">English</option><option value="zh">中文</option></select>
       </div>
+    </header>
+    <div class="talk-frame">
+      <div id="cover-art" class="hero" aria-hidden="true"><canvas id="particles"></canvas></div>
+      <main id="slide" tabindex="-1" aria-labelledby="headline"></main>
     </div>
-    <main id="slide" tabindex="-1" aria-labelledby="headline"></main>
     <div class="talk-nav" role="navigation" aria-label="Slides">
       <div id="progress"></div>
-      <div class="paging"><button type="button" id="prev">Previous</button><span id="counter" role="status"></span><button type="button" id="next">Next</button></div>
+      <div class="paging"><button type="button" id="prev" class="pill ghost">Previous</button><span id="counter" role="status"></span><button type="button" id="next" class="pill light">Next</button></div>
     </div>
   </div>
   <noscript>This presentation needs JavaScript. 此汇报需要启用 JavaScript。</noscript>
