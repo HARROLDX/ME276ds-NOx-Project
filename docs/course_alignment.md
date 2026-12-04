@@ -6,15 +6,15 @@
 
 **汇报 10 分钟，随后是 10–20 分钟的个人问答。** 每位成员都要能说明整个项目。汇报时用七页网页，问答时切换到已经打开的源代码。下表预留了 30 秒换人或收尾。
 
-| Time | Speaking cue | 中文讲解提示 |
+| Page · Time | Speaking cue | 中文讲解提示 |
 |---|---|---|
-| 0:00–1:00 | Start with a shift operator who sees an unusual hourly NOₓ reading. What would they check if the turbine’s sensors suggest a very different value? | 用一个值班场景开头。某小时的 NOₓ 读数异常，模型用同期运行数据给出第二个参考值，帮助操作员决定是否查仪表与运行日志。 |
-| 1:00–2:15 | Walk through one row of data. Three signals describe ambient conditions and six describe the machine. The measured NOₓ concentration supplies the target. | 把一行数据讲清楚。三项环境读数加六项运行读数，对应同一小时一个 NOₓ 浓度。原始文件里的 CO 没有进入模型。 |
-| 2:15–3:45 | Show the time boundary and count the rows on either side. Explain RMSE in mg/m³ and why a large prediction error matters to someone investigating emissions. | 指出 2015 年数据按记录顺序对半切。RMSE 会放大大的预测误差，MAE 则帮助听众理解平均偏差有多大。 |
-| 3:45–5:15 | Compare the four model families. Use the forest to explain why a low training error need not carry over. Explain which period each chart uses. | 用随机森林举例说明，训练误差低不保证后期误差低。指出早期验证与最长窗口的最终测试用的是两段不同记录。 |
-| 5:15–7:00 | Follow one decision at a time. Choose a hidden width with all nine inputs, remove one sensor at a time, then vary the weight penalty. | 沿着三步选择讲：先比较隐藏层宽度，再逐项去掉传感器重训，最后调 L2。每次都说明固定了哪些条件。 |
-| 7:00–8:30 | Read the three final metrics. Explain how the 8-unit model won the nine-input comparison and why the older 32-unit result still belongs in the table. | 报出最终方案的 RMSE、MAE 和 R²。8 节点赢了九输入比较；拿掉 AFDP、改变 L2 后，旧 32 节点路线得分更低。 |
-| 8:30–9:30 | End with the next experiment. Freeze both finalists, score them on a fresh later period and measure how often an operator would be asked to investigate. | 以一个可执行的实验收尾：先固定两个候选模型，再在全新的后期数据上比较，并统计会给运行人员带来多少次复核。 |
+| 1 · 0:00–0:40 | Introduce the operator’s problem. Can routine sensor readings help investigate an unexpected NOₓ measurement? | 从值班人员的疑问开场：异常排放读数是否与当时工况一致？ |
+| 2 · 0:40–2:00 | Follow one hour of measurements along the turbine diagram. Identify the nine inputs, the measured NOₓ target and why CO is excluded. | 沿流程图讲解一小时的九项工况输入和一个实测浓度目标。CO 留在原始数据中，模型只用环境与机组读数。 |
+| 3 · 2:00–4:10 | Compare the four models in the original bar chart. Change the training window. Explain RMSE and open the earlier validation comparison to distinguish it from the late-2015 test. | 用原条形图比较四模型，切换训练窗口，解释 RMSE 为什么重视大误差。需要时展开早期验证图，指出验证和测试各用哪段记录。 |
+| 4 · 4:10–5:20 | When all nine inputs are available, why choose eight hidden units? Compare the training and test columns as the network gets wider. | 对照训练与测试两列，说明在九输入比较中为什么选 8 个隐藏节点。 |
+| 5 · 5:20–6:30 | Explain the one-at-a-time removals. Compare the full-input row with the row that omits filter pressure drop. | 说明逐项移除后都重新训练，对比九输入与去掉 AFDP 的误差。 |
+| 6 · 6:30–8:00 | Keeping eight inputs and eight units fixed, explain the L2 comparison. Read the three test metrics for α = 0.003 at seed 276, then check seeds 277 and 278. | 固定八输入和 8 节点，读出种子 276 下 α = 0.003 的三个测试指标，再对照 277 与 278。 |
+| 7 · 8:00–9:30 | Compare the final staged model with the earlier 32-unit result. End with a concrete next step: freeze both models, evaluate a fresh period, and check false alarms against maintenance logs. | 比较主线最终方案和旧 32 节点结果。以一个可执行的实验收尾：冻结两种配置，在新时段测试，用检修记录核对误报。 |
 
 **Code to display during questions · 问答时可打开的代码**
 

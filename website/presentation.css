@@ -1,102 +1,26 @@
-.talk { --muted:#4c5766; --line:#d8e0e9; --accent:#284d88; line-height:1.32; }
-.talk-shell { height:100vh; height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
-.talk-bar,.talk-nav { padding:.7rem clamp(1rem,4.5vw,5rem); display:flex; align-items:center; justify-content:space-between; gap:1rem; color:#eee; }
-.talk-bar { position:relative; }
-.talk-bar a,.talk-bar button,.talk-bar select,.talk-nav button { font:inherit; font-size:.95rem; }
-.talk-bar a { font-weight:650; }
-.talk-bar select,.talk-bar button,.talk-nav button { cursor:pointer; padding:.38rem .8rem; }
-.talk-bar select { font:inherit; font-size:.9rem; color:#141921; background:white; }
-.talk-bar .ghost,.talk-nav .ghost { color:inherit; }
-.talk-nav .light { border:1px solid transparent; }
-.talk-bar .tools,.paging { display:flex; gap:.75rem; align-items:center; }
-.course { font-size:.9rem; letter-spacing:.055em; color:#d2d9e3; }
-.course span { margin:0 .45rem; color:#aebccc; }
-.talk-frame { display:grid; position:relative; min-height:0; }
-.talk-frame > .hero { position:absolute; inset:0; }
-.talk main { position:relative; min-height:0; overflow-y:auto; display:flex; flex-direction:column; }
-.talk .sheet { width:min(100%,94rem); margin:auto; padding:clamp(1.2rem,3.8vh,3rem) clamp(1.3rem,5.5vw,6rem); }
-.talk h1,.talk h2,.talk p,.talk figure { margin:0; }
-.talk h1 { font-size:clamp(2.05rem,min(4.1vw,6.8vh),4.8rem); font-weight:730; letter-spacing:-.052em; line-height:1.04; color:inherit; }
-.talk .section-name { font-size:clamp(.94rem,1.35vw,1.25rem); margin:0 0 .7rem; }
-.talk .lede { color:var(--muted); margin:.85rem 0 0; max-width:85ch; font-size:clamp(1.05rem,min(1.72vw,3.05vh),1.7rem); line-height:1.4; }
-.talk .content { margin-top:clamp(1rem,3.7vh,3rem); font-size:clamp(1rem,min(1.66vw,2.9vh),1.55rem); }
-.talk h2 { font-size:clamp(1.12rem,min(2.05vw,3.55vh),2rem); letter-spacing:-.03em; }
-.talk .caption { color:var(--muted); font-size:clamp(.96rem,min(1.37vw,2.55vh),1.3rem); line-height:1.4; margin-top:1rem; }
-.talk main.cover { color:white; }
-.talk .cover h1 { max-width:16ch; font-size:clamp(2.8rem,min(6.5vw,10vh),5.875rem); letter-spacing:-.063em; line-height:1.06; }
-.talk .cover .sheet { padding-right:39%; }
-.talk .cover .content { margin-top:clamp(.9rem,2.5vh,1.5rem); }
-.talk .cover .lede { color:#d2d9e3; max-width:74ch; }
-.talk .cover .authors-line { font-size:clamp(.95rem,1.32vw,1.3rem); color:#aebccc; margin-top:1.7rem; }
-.talk .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.3rem; }
-.talk .step { border-top:3px solid var(--accent); padding-top:.7rem; }
-.talk .step p { margin-top:.45rem; color:var(--muted); line-height:1.4; }
-.talk .cover .steps { display:block; }
-.talk .cover .step { display:grid; grid-template-columns: minmax(8em,.8fr) 1.8fr; gap:.75rem; padding:.55rem 0; border-top:1px solid #a2b0c070; }
-.talk .cover .step h2 { font-size:1em; }
-.talk .cover .step p { margin:0; color:#d2d9e3; font-size:.90em; line-height:1.35; }
-.talk .diagram { padding:1rem .6rem; }
-.talk .diagram .turbine-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; gap:.5rem; }
-.talk .diagram .turbine-stage { padding:0 .65rem; }
-.talk .diagram .machine { height:clamp(2.4rem,8vh,5.5rem); margin:0 0 .6rem; }
-.talk .diagram .rotor { width:2.2rem; height:2.2rem; }
-.talk .diagram .rotor:after { inset:.57rem; }
-.talk .diagram .flame { height:1.9rem; width:1rem; }
-.talk .diagram .turbine-stage b { font-size:clamp(.96rem,1.6vw,1.5rem); }
-.talk .diagram .turbine-stage small { font-size:clamp(.88rem,1.25vw,1.18rem); line-height:1.4; }
-.talk .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.3rem,5vw,5rem); }
-.talk .grid2 h2,.talk .rows { margin-bottom:.6rem; }
-.talk .rows { border-top:1px solid var(--line); }
-.talk .rows p { padding:.48rem 0; border-bottom:1px solid var(--line); display:flex; gap:1rem; justify-content:space-between; }
-.talk .rows strong { font-variant-numeric:tabular-nums; }
-.talk .smalltext,.talk .metric-text { color:var(--muted); line-height:1.4; }
-.talk .metric-text+p { margin-top:.65rem; }
-.talk .legend-row { display:flex; align-items:center; flex-wrap:wrap; gap:.75em 1.3em; margin-bottom:.7rem; color:var(--muted); }
-.talk .swatch { display:inline-block; width:.9em; height:.6em; background:#7085ad; margin-right:.35em; }
-.talk .swatch.test,.talk .chart-bar.test { background:var(--accent); }
-.talk .chart-row { display:grid; grid-template-columns:minmax(8rem,15.5rem) minmax(0,1fr); align-items:center; gap:.9rem; padding:.35rem 0; border-top:1px solid var(--line); }
-.talk .chart-pair { display:flex; flex-direction:column; gap:.18rem; }
-.talk .chart-value { display:grid; grid-template-columns:1fr 4.3em; align-items:center; gap:.7rem; font-variant-numeric:tabular-nums; font-size:.92em; }
-.talk .chart-value b { font-weight:600; }
-.talk .chart-bar { display:block; background:#7085ad; border-radius:0 .15rem .15rem 0; height:.55em; }
-.talk .step .keyval { display:block; font-size:clamp(1.8rem,3.6vw,3.8rem); color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.05em; margin:.35rem 0; }
-.talk table { width:100%; font-size:clamp(1rem,min(1.66vw,3vh),1.55rem); margin:0; }
-.talk td,.talk th { padding:.27em .62em; border-color:var(--line); }
-.talk td:first-child,.talk th:first-child { white-space:normal; }
-.talk th { font-size:.82em; color:var(--muted); }
-.talk tr.selected { background:#eaf1fb; font-weight:650; }
-.talk .final-note { padding: .75rem 0 0; }
-.talk .last-links { display:flex; flex-wrap:wrap; gap:1.2rem; margin-top:1.35rem; }
-.talk .last-links a { color:var(--accent); text-decoration:underline; text-underline-offset:.22em; font-weight:600; }
-.talk-nav { background:#0b1017; border-top:1px solid #ffffff18; }
-.talk-nav #progress { display:flex; align-items:center; gap:.32rem; }
-.talk-nav #progress button { border:0; border-radius:0; background:none; padding:.65rem .07rem; }
-.talk-nav #progress button::after { content:""; display:block; background:#536070; width:clamp(.85rem,2.8vw,2.9rem); height:4px; border-radius:4px; }
-.talk-nav #progress button[aria-current="step"]::after { background:#abcfff; }
-.talk-nav button:disabled { opacity:.4; cursor:default; }
-#counter { font-size:.94rem; font-variant-numeric:tabular-nums; }
-@media(max-width:720px) {
-  .course {display:none}
-  .talk .cover .sheet { padding:1.3rem max(1rem,8%) 1.3rem 1rem; }
-  .talk .cover .step { grid-template-columns:1fr; gap:.12rem; }
-  .talk .cover .authors-line { margin-top:.7rem; }
-  .talk .sheet { padding:1.3rem 1rem; }
-  .talk .grid2,.talk .steps { grid-template-columns:1fr; gap:1rem; }
-  .talk .diagram .turbine-flow { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .talk .chart-row { grid-template-columns:7.1rem 1fr; gap:.6rem; }
-  .talk #progress { gap:.09rem; }
-  .talk .paging { gap:.4rem; }
-  .talk .paging button { padding:.4rem .6rem; }
-  .talk .tools { gap:.45rem; }
-  .talk table { font-size:1rem; }
-  .talk td,.talk th { padding:.43em .24em; }
+/* The original site stylesheet draws every section. These rules handle pagination. */
+.paged main > [hidden], .pager[hidden] { display:none; }
+.paged main > section:not([hidden]) { min-height:calc(100svh - 52px); }
+.paged .hero-in { min-height:max(640px, calc(100svh - 52px)); }
+.pager { display:inline-flex; align-items:center; gap:.6rem; padding-left:1rem; border-left:1px solid #ffffff28; }
+.pager button, #fullscreen { color:inherit; font:inherit; cursor:pointer; border:1px solid #a2b0c070; border-radius:100px; padding:.3rem .7rem; background:#080d1770; white-space:nowrap; }
+.pager button:disabled { opacity:.38; cursor:default; }
+#page-count { font-variant-numeric:tabular-nums; white-space:nowrap; }
+html[lang="en"] .zh-only, html[lang^="zh"] .en-only { display:none; }
+.validation-row { display:grid; grid-template-columns:minmax(5.25rem,7rem) minmax(0,1fr); align-items:center; gap:15px; margin:15px 0; }
+.score-pair { display:grid; grid-template-columns:minmax(0,1fr) 4.5rem; align-items:center; gap:.25rem 15px; font-variant-numeric:tabular-nums; }
+.score-pair strong { text-align:right; }
+.score-pair .validation { background:#284d88; }
+@media (max-height:800px) {
+  .paged .wrap { padding-block:clamp(28px,5.5vh,44px); }
 }
-.talk .chart-menu { display:flex; align-items:center; gap:.65rem; margin-bottom:.65rem; font-size:clamp(.96rem,1.35vw,1.3rem); }
-.talk .chart-menu select { max-width:100%; color:#142437; border:1px solid #c6d0de; padding:.3rem .5rem; border-radius:12px; background:white; }
-@media(max-width:365px) {
-  .talk-bar,.talk-nav { gap:.45rem; padding-inline:.65rem; }
-  .talk-nav #progress button::after { width:.68rem; }
-}
-@media(max-width:400px) {
-  .talk .chart-menu { align-items:flex-start; flex-direction:column; gap:.2rem; }
+@media (max-width:680px) {
+  .paged nav { flex-wrap:wrap; min-height:52px; gap:.25rem .5rem; padding-block:.35rem; }
+  .paged nav div { gap:.5rem; }
+  .paged nav a[href="#comparison"], .paged nav a[href="#study"], #fullscreen { display:none; }
+  .paged #language { margin-left:0; }
+  .pager { padding-left:.45rem; gap:.35rem; }
+  .pager button { padding:.35rem .52rem; }
+  .paged .hero-in { min-height:calc(100svh - 52px); }
+  .validation-row { gap:8px; }
 }

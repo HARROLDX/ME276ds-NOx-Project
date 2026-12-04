@@ -6,4 +6,4 @@
 
 `scripts/train_staged.py` 复用 `results/staged-s276/` 的主实验结果并重训拓展实验。当前四结构、输入消融与 L2 结果归档于 `results/staged-four-architectures-s276/`。弱 L2 补充实验入口为 `scripts/explore_weak_l2.py`，归档于 `results/weak-l2-s276/`。网站源码位于 `website/`。PDF 单独交付。
 
-期末汇报使用七页中英网页，入口为 `website/presentation.html`。十分钟讲解提纲与口试代码路径见 `docs/course_alignment.md`，数据协议、最终指标与归档入口见 `docs/methodology.md`。早期选参验证数据位于 `results/expanded-s276/protocol.json` 的 `selected`，与主实验后期测试集分别展示。
+期末汇报直接使用 `website/index.html` 的原站七个章节，`website/presentation.js` 负责翻页。原 `website/presentation.html` 链接转向同一页面。十分钟讲解提纲与口试代码路径见 `docs/course_alignment.md`，数据协议、最终指标与归档入口见 `docs/methodology.md`。早期选参验证数据位于 `results/expanded-s276/protocol.json` 的 `selected`，与主实验后期测试集分别展示。
