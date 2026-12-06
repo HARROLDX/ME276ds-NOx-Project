@@ -1,0 +1,13 @@
+Model,Metric,Mean,Standard Deviation,Minimum,Maximum,Aggregation
+OLS,Test RMSE,8.933330863974117,1.4187721251985268,7.287291411193499,10.576625241607758,"Five equally weighted test years (sample SD, ddof=1)"
+Random Forest,Test RMSE,8.042357390311984,2.4829074645914373,5.409695275573442,11.203394031686456,"Five equally weighted test years (sample SD, ddof=1)"
+Gradient Boosting,Test RMSE,7.9431531479469015,1.853686945554365,5.794735266664993,10.120699900481675,"Five equally weighted test years (sample SD, ddof=1)"
+MLP,Test RMSE,7.894763808996228,2.103063800337757,5.4373551756288645,10.48489538971739,"Five equally weighted test years (sample SD, ddof=1)"
+OLS,Test MAE,6.657902409665432,1.1790829663458666,5.083167526323658,7.8325015126890545,"Five equally weighted test years (sample SD, ddof=1)"
+Random Forest,Test MAE,6.036692770270039,2.239440637122002,3.784943729381681,9.25037354902574,"Five equally weighted test years (sample SD, ddof=1)"
+Gradient Boosting,Test MAE,6.128121889905771,1.787190343265788,4.137278949247294,8.670392037857955,"Five equally weighted test years (sample SD, ddof=1)"
+MLP,Test MAE,5.838632061320491,1.5468987766616908,4.024427022532892,7.374822336458555,"Five equally weighted test years (sample SD, ddof=1)"
+OLS,Test R²,0.3079709566597774,0.18402277516546378,0.07069586919141291,0.5346524017405585,"Five equally weighted test years (sample SD, ddof=1)"
+Random Forest,Test R²,0.42000679922721396,0.30427488884056514,-0.01292075893980793,0.7435570243250609,"Five equally weighted test years (sample SD, ddof=1)"
+Gradient Boosting,Test R²,0.44950292395715674,0.20277992391418725,0.17339629989952166,0.7057527565762429,"Five equally weighted test years (sample SD, ddof=1)"
+MLP,Test R²,0.42608566344979987,0.3344665418030146,-0.1057269735966675,0.7409279221181597,"Five equally weighted test years (sample SD, ddof=1)"
