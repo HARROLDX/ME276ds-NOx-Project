@@ -13,3 +13,5 @@ We estimate hourly NOₓ concentrations from routine gas turbine readings to hel
 2. **MLP architecture.** An eight-unit hidden layer leads the four architecture variants with a test RMSE of 7.861 mg/m³.
 3. **Feature selection.** Removing air filter differential pressure (AFDP) gives the lowest RMSE among the nine input removals, at 7.799 mg/m³.
 4. **Regularization.** With the original seed, L2 strength α = 0.003 reduces RMSE from 7.781 to 7.646 mg/m³. Zero regularization performs slightly better with the two additional seeds.
+
+The cross-year study holds out each whole year in turn. Averaged over five years and three seeds, the eight-unit MLP without AFDP reaches RMSE 6.919 mg/m³ at α = 0.5. Earlier held-out years can have later years in training, and the folds informed model selection. [Cross-year methods and results](docs/methodology.md#cross-year-check--跨年检验)

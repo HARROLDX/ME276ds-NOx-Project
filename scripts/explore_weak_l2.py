@@ -37,6 +37,7 @@ def main():
     with ProcessPoolExecutor(max_workers=2) as pool:
         screen = list(pool.map(evaluate, [(alpha, 276) for alpha in PENALTIES]))
         pd.DataFrame(screen).to_csv(out / "screen.csv", index=False)
+        # 种子 276 先筛非零惩罚，再把最好的两档和零惩罚带到另外两个种子复查。
         candidates = sorted(screen[1:], key=lambda row: row["rmse"])[:2]
         followup = list(pool.map(evaluate, [
             (alpha, seed) for alpha in [0, *(row["alpha"] for row in candidates)]

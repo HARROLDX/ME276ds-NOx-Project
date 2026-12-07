@@ -13,6 +13,7 @@ from nox_project.data import FEATURES, TARGET, load_years
 from nox_project.metrics import regression_metrics
 from nox_project.models import build_model
 
+# 同一组年份与种子比较四步配置。最后一档 alpha=0.5 来自跨年筛选。
 STAGES = {
     1: ("Initial MLP", (32,), FEATURES, 0.01),
     2: ("Architecture Selection", (8,), FEATURES, 0.01),
@@ -25,6 +26,7 @@ MEANS = ["Train RMSE", "Test RMSE", "Test MAE", "Test R²", "Generalization Gap"
 
 def stage_settings(stage):
     name, layers, features, alpha = STAGES[stage]
+    # 每层参数数目＝(上一层宽度＋一个偏置项)×本层宽度。
     widths = (len(features), *layers, 1)
     return {
         "Stage": stage, "Configuration": name, "Hidden Layers": str(layers),
@@ -34,6 +36,7 @@ def stage_settings(stage):
 
 
 def verify_reused(rows, predictions, data, stage, seeds):
+    # 复用归档前核对年份、种子、行标识，再用逐行预测复算折指标。
     expected = pd.MultiIndex.from_product([seeds, YEARS], names=["Seed", "Test Year"])
     pd.testing.assert_index_equal(rows.set_index(["Seed", "Test Year"]).sort_index().index, expected)
     pd.testing.assert_frame_equal(predictions[ROW_KEYS], data[ROW_KEYS], atol=1e-12, rtol=0)

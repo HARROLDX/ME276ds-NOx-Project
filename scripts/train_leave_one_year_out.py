@@ -30,6 +30,7 @@ SCORES = {"rmse": "RMSE", "mae": "MAE", "r2": "R²"}
 def evaluate_year(data, year, choices):
     train = data.loc[data["year"] != year]
     test = data.loc[data["year"] == year]
+    # 每一折抽出完整一年；训练集可能含更晚年份，回答的是跨年份迁移问题。
     x_train, y_train = train[FEATURES], train[TARGET]
     x_test, y_test = test[FEATURES], test[TARGET]
     predictions = test[["row_id", "year", TARGET]].copy()
@@ -63,6 +64,7 @@ def evaluate_year(data, year, choices):
 
 
 def summarize(metrics):
+    # 先算各年误差，再让五个年份各占五分之一；不同于把所有小时混在一起算 RMSE。
     test_columns = [f"Test {name}" for name in SCORES.values()]
     # Each model contributes one score per year. pandas std uses sample SD (ddof=1).
     summary = (

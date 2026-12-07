@@ -10,6 +10,7 @@ from zipfile import ZipFile
 import numpy as np
 import pandas as pd
 
+# 只取同期机组和环境读数。CO、目标 NOX 以及用于追踪的年份和行号都不进入 X。
 FEATURES = ["AT", "AP", "AH", "AFDP", "GTEP", "TIT", "TAT", "TEY", "CDP"]
 TARGET = "NOX"
 COLUMNS = FEATURES + ["CO", TARGET]
@@ -114,6 +115,7 @@ def audit(root):
 
 def partition_holdout(frame):
     """Chronological disjoint blocks; raw records have no exact timestamps."""
+    # 每个年度文件已按时间排好；没有逐行日期，所以对半划分用原始行号。
     midpoint = len(frame) // 2
     if midpoint < 2:
         raise ValueError("Holdout requires at least four rows")

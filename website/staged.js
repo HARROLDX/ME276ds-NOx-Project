@@ -4,15 +4,15 @@ const study = window.STAGED;
 const byId = Object.fromEntries(study.rows.map(row => [row.id, row]));
 const copy = {
   story: ["Can turbine sensors help monitor NOₓ?", "现有传感器能辅助监测 NOₓ 吗？"],
-  motivation: ["A plant operator sees an unexpected NOₓ reading. A prediction from routine operating sensors could provide a second signal to investigate whether the change tracks the operating conditions.", "当电厂出现意外的 NOₓ 读数时，运行人员可以结合日常传感器给出的估计，检查变化是否和运行工况一致。"],
-  dataset: ["We chose UCI’s gas turbine dataset because it pairs measured emissions with nine usable operating and ambient inputs and preserves chronological order. It has 36,733 hourly aggregated records from one plant in northwestern Türkiye (2011–2015). The dataset also records carbon monoxide (CO). The model uses nine ambient and operating readings to estimate NOₓ.", "UCI 数据同时提供实测排放、九项环境与运行输入和记录顺序，适合检验模型在后续工况上的表现。数据来自土耳其西北部一座电厂，覆盖 2011–2015 年，共 36,733 条小时聚合记录。数据也记录一氧化碳（CO）。模型仅用九项环境与机组读数估计 NOₓ。"],
+  motivation: ["An operator sees a spike in NOₓ. Do the same-hour turbine readings suggest a similar rise?", "排放仪显示 NOₓ 突然升高，同一小时的机组读数也支持这个变化吗？"],
+  dataset: ["UCI provides 36,733 hourly records from one plant in northwestern Türkiye (2011–2015). Nine ambient and operating inputs estimate measured NOₓ. CO is excluded from the inputs.", "UCI 数据来自土耳其西北部一座电厂，包含 2011–2015 年的 36,733 条小时记录。九项环境与机组输入用来估计实测 NOₓ；原始 CO 列不参与预测。"],
   flow: ["Air intake → compression → combustion and turbine → exhaust monitoring", "进气 → 压缩 → 燃烧与涡轮 → 排气监测"],
   air: ["Air intake", "环境与进气"], compressor: ["Compressor", "压气机"],
   turbine: ["Combustion and turbine", "燃烧与涡轮"], exhaust: ["Exhaust measurement", "排气实测"],
-  use: ["A future use is screening unexpected readings, prioritizing manual checks and flagging possible sensor faults. Reliable deployment would require prospective validation and routine recalibration. The study estimates same-hour concentration and does not establish causal emission controls.", "未来可用来筛查异常读数、安排人工检查优先级，或提示潜在传感器故障。实际部署需要新时段验证和定期校准。当前研究估计同期浓度，适合作为监测的辅助信号。"],
+  use: ["For each hour, compare the estimate with the exhaust monitor. If a gap persists, check sensor calibration and recent changes in operating conditions.", "逐小时比较估计值与排放仪读数。若差距持续，值班人员可检查传感器校准记录和近期工况变化。"],
   source: ["Open the UCI dataset ↗", "查看 UCI 原始数据集 ↗"],
   main: ["Main experiment", "主实验"], compare: ["Four models. Three training windows.", "四种模型，三个训练窗口。"],
-  protocol: ["Every window uses the same 3,692 later records from 2015 for testing. Adding years changes both the amount and recency of training data.", "所有模型统一用 2015 后半段的 3,692 条记录测试。扩大窗口同时改变了训练数据量和新近程度。"],
+  protocol: ["The three training windows share 3,692 test records from late 2015. We rank models by RMSE (mg/m³), which gives larger misses more weight.", "三个训练窗口共用 2015 年后半段的 3,692 条测试记录。按 RMSE（mg/m³）比较模型，它对大误差的惩罚更重。"],
   window: ["Training window", "训练窗口"], metric: ["Test metric", "测试指标"],
   ext1: ["Extension 1", "拓展实验 1"], architecture: ["Changing the MLP architecture", "改变MLP结构"],
   ext2: ["Extension 2", "拓展实验 2"], inputs: ["Feature selection", "特征选择"],
@@ -59,23 +59,24 @@ function renderStudy() {
     return '<div class="barrow '+(row === mainWinner ? "chosen" : "")+'"><span class="name">'+tr(modelNames[row.model])+
       '</span><span class="bartrack"><span class="barfill" style="position:absolute;left:'+position(Math.min(value,0))+
       '%;width:'+Math.abs(position(value)-position(0))+'%"></span></span><strong>'+score(value)+'</strong></div>';
-  }).join("") + table(main, mainWinner.id, row => tr(modelNames[row.model]));
-  const best = byId[study.best_main];
+  }).join("") + '<details><summary>'+tr(["Full train and test metrics", "完整训练与测试指标"])+'</summary>'+
+    table(main, mainWinner.id, row => tr(modelNames[row.model]))+'</details>';
   $("window-detail").textContent = tr([
-    study.windows[selected].toLocaleString()+" training records. Lowest RMSE across windows: "+tr(modelNames[best.model])+" · "+tr(windows[best.window])+" · "+score(best.rmse)+" mg/m³.",
-    "训练 "+study.windows[selected].toLocaleString()+" 条。跨窗口最低 RMSE："+tr(modelNames[best.model])+" · "+tr(windows[best.window])+" · "+score(best.rmse)+" mg/m³。"
+    study.windows[selected].toLocaleString("en-US")+" training records. "+tr(modelNames[mainWinner.model])+" has the lowest test RMSE ("+score(mainWinner.rmse)+" mg/m³).",
+    "训练 "+study.windows[selected].toLocaleString("en-US")+" 条。"+tr(modelNames[mainWinner.model])+" 的测试 RMSE 最低（"+score(mainWinner.rmse)+" mg/m³）。"
   ]);
   const base = byId[study.mlp_base], arch = byId[study.best_architecture], inputs = byId[study.best_inputs];
   $("architecture-copy").textContent = tr([
-    "Starting from the best MLP window ("+tr(windows[base.window])+"), keep nine inputs and α = 0.01. The lowest test RMSE is "+score(arch.rmse)+" mg/m³ for "+layout(arch)+".",
-    "采用 MLP 表现最好的窗口（"+tr(windows[base.window])+"），固定九项输入与 α = 0.01。"+layout(arch)+" 的测试 RMSE 最低，为 "+score(arch.rmse)+" mg/m³。"
+    "Starting from the best MLP window ("+tr(windows[base.window])+"), keep nine inputs and α = 0.01. The lowest test RMSE is "+score(arch.rmse)+" mg/m³ for "+layout(arch)+". The eight-unit model also led the year-by-year architecture comparison.",
+    "采用 MLP 表现最好的窗口（"+tr(windows[base.window])+"），固定九项输入与 α = 0.01。"+layout(arch)+" 的测试 RMSE 最低，为 "+score(arch.rmse)+" mg/m³。留一年结构比较中也以 8 节点领先。"
   ]);
   $("architecture-results").innerHTML = table(study.rows.filter(row => row.stage === "architecture"), arch.id, layout);
   const inputsName = row => row.stage === "inputs" ? tr(["Drop ", "去掉 "])+row.label : tr(["All 9 inputs", "全部 9 项"]);
   $("inputs-copy").textContent = tr([
-    "Keep the selected architecture. Refit nine eight-input variants and retain the full-input reference. Lowest RMSE: "+inputsName(inputs)+".",
-    "固定选出的结构，重训九种八输入组合，同时保留九输入参照。最低 RMSE 配置："+inputsName(inputs)+"。"
+    "Keep the selected architecture. Refit nine eight-input variants and retain the full-input reference. Omitting filter pressure drop (AFDP) gives the lowest test RMSE. The same omission also leads on average across five held-out years.",
+    "固定选出的结构，重训九种八输入组合，同时保留九输入参照。去掉空气过滤器压差（AFDP）时测试 RMSE 最低；该方案在五个留出年的平均结果上也领先。"
   ]);
+  $("input-highlights").innerHTML = table([arch,inputs], inputs.id, inputsName);
   $("inputs-results").innerHTML = table([arch,...study.rows.filter(row => row.stage === "inputs")], inputs.id, inputsName);
   const sweep = window.WEAK_L2;
   const originalSeed = sweep.filter(row => row.seed === 276);
@@ -93,8 +94,8 @@ function renderStudy() {
   ]);
   $("l2-results").innerHTML = table(penalties, bestPenalty.id, row => "α = "+row.params.alpha);
   $("weak-l2-copy").textContent = tr([
-    "With the original seed (276), α = "+bestWeak.alpha+" reduces test RMSE from "+score(baseline.rmse)+" to "+score(bestWeak.rmse)+" mg/m³. With seeds 277 and 278, α = 0 has slightly lower RMSE.",
-    "采用原项目种子 276 时，α = "+bestWeak.alpha+" 将测试 RMSE 从 "+score(baseline.rmse)+" 降至 "+score(bestWeak.rmse)+" mg/m³。种子 277 和 278 下，α = 0 的 RMSE 略低。"
+    "With the original seed (276), α = "+bestWeak.alpha+" reduces test RMSE from "+score(baseline.rmse)+" to "+score(bestWeak.rmse)+" mg/m³. Seeds 277 and 278 slightly favor α = 0. Across five held-out years and three seeds, the wider search favors α = 0.5.",
+    "采用原项目种子 276 时，α = "+bestWeak.alpha+" 将测试 RMSE 从 "+score(baseline.rmse)+" 降至 "+score(bestWeak.rmse)+" mg/m³。种子 277 和 278 下，α = 0 略优。留一年测试中扩大搜索后，五年、三个种子平均以 α = 0.5 领先。"
   ]);
   const alphas = [...new Set(sweep.map(row => row.alpha))];
   $("weak-l2-results").innerHTML = '<div class="scroll"><table class="study-table"><thead><tr><th>α</th>'+
@@ -112,3 +113,13 @@ windowSelect.addEventListener("change", renderStudy);
 metricSelect.addEventListener("change", renderStudy);
 $("language").addEventListener("change", renderStudy);
 renderStudy();
+
+for (const button of document.querySelectorAll("[data-eval]")) {
+  button.addEventListener("click", () => {
+    for (const option of document.querySelectorAll("[data-eval]")) {
+      const active = option === button;
+      option.setAttribute("aria-pressed", String(active));
+      $(option.dataset.eval).hidden = !active;
+    }
+  });
+}

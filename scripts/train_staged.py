@@ -20,6 +20,7 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     choices = json.loads((ROOT / "configs/fixed_models.json").read_text())
     history, early_2015 = load_development(ROOT)
+    # 三个窗口共享同一批后期测试行；历史长度与样本新近程度一起变化。
     windows = {
         "expanded": pd.concat([history, early_2015], ignore_index=True),
         "2014": history,
@@ -52,6 +53,7 @@ def main():
         return row
 
     def winner(entries):
+        # 各阶段以同一测试段的 RMSE 排序。这属于探索性筛选，最终配置仍需新时段验证。
         return min(entries, key=lambda row: row["rmse"])
 
     # The main models and evaluation protocol are unchanged in this revision.
@@ -75,6 +77,7 @@ def main():
         for label, layers in [("8", [8]), ("32", [32]), ("64", [64]), ("64x32", [64, 32])]
     ]
     best_arch = winner(architectures)
+    # 每次只去掉一列并重新拟合模型，衡量其余输入仍在时的影响。
     removals = [
         evaluate("inputs", feature, window, "mlp",
                  [name for name in features if name != feature], best_arch["params"])

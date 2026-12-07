@@ -25,3 +25,22 @@ RMSE and MAE are in mg/m³. The late-2015 scores informed model choices. A fresh
 两个误差指标的单位都是 mg/m³。比较配置时多次使用了 2015 年后半段记录，分数反映模型在这批记录上的表现。下一步可固定两个候选配置，在新时段上比较，并按负荷与排放水平检查残差。模型与仪表读数出现差异时，仍需排查原因。
 
 [Historical selection / 早期选参](../results/expanded-s276/protocol.json) · [Four-stage results / 四阶段](../results/staged-four-architectures-s276/metrics.csv) · [Weak L2 / 弱 L2](../results/weak-l2-s276/metrics.csv) · [Earlier 32-unit route / 旧路线](../results/staged-s276/metrics.csv)
+
+## Cross-year check · 跨年检验
+
+A teammate’s [year-comparison contribution](https://github.com/HARROLDX/ME276ds-NOx-Project/commit/8b7b544) adds five folds. Each fold holds out an entire calendar year and fits on the other four. For 2011–2014, the training set therefore includes later years. The original late-2015 study answers a different question: how well earlier readings predict a later block at the same plant.
+
+留一年法每次用其余四年拟合、对一整年评分，然后让五年的分数各占五分之一。对于 2011–2014 年的留出折，这意味着训练集含有更晚的年份。此前的固定参数也参考过 2015 年前半段；因此跨年分数适合比较工况差异，不能代表模型在全新未来时段的误差。
+
+| Cross-year comparison / 跨年比较 | Train RMSE | Held-out RMSE | Held-out MAE | Held-out R² |
+|---|---:|---:|---:|---:|
+| 32 units · 9 inputs · α = 0.01 | 4.586 | 8.025 | 5.951 | 0.414 |
+| 8 units · 9 inputs · α = 0.01 | 5.381 | 7.640 | 5.743 | 0.475 |
+| 8 units · omit AFDP · α = 0.01 | 5.462 | 7.094 | 5.295 | 0.541 |
+| 8 units · omit AFDP · α = 0.5 | 5.615 | 6.919 | 5.131 | 0.569 |
+
+Each row averages five year scores for each of seeds 276, 277 and 278. The final row's highest seed-averaged annual RMSE was 8.422 in 2014. These folds helped select the settings. The seed-276 four-family comparison on the website uses one seed and has a different baseline.
+
+上表每行来自五年、三个种子，共 15 个分数的等权平均。最后一行按种子取平均后，2014 年误差最大（RMSE 8.422）。选参时已比较过这五折。网页第 3 页的四模型跨年比较只用种子 276，因此基线数值略有不同。
+
+[Four models, one seed / 四模型单种子](../results/leave-one-year-out/summary.csv) · [Four MLP stages, three seeds / 四阶段三种子](../results/mlp-optimization-summary/summary.csv) · [Code / 源码](../scripts/summarize_mlp_optimization.py)
