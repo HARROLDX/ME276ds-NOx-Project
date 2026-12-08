@@ -32,7 +32,7 @@ def prediction_column(depth, seed):
 
 
 def load_baseline(data):
-    source = ROOT / "results/leave-one-year-out"
+    source = ROOT / "runs/keras/leave-one-year-out"
     metrics = pd.read_csv(source / "metrics.csv", float_precision="round_trip")
     metrics = metrics.loc[metrics["Model"].eq("Gradient Boosting")].drop(columns="Model").copy()
     predictions = pd.read_csv(source / "predictions.csv", usecols=[*ROW_KEYS, "gradient_boosting"],
@@ -134,7 +134,7 @@ def plot_results(summary, yearly, out):
 
 
 def main():
-    out = ROOT / "results/gb-complexity-loyo"
+    out = ROOT / "runs/keras/gb-complexity-loyo"
     if out.exists():
         raise FileExistsError(f"Results directory already exists: {out}")
     choice = json.loads((ROOT / "configs/fixed_models.json").read_text())["gradient_boosting"]
@@ -170,7 +170,7 @@ def main():
     prediction_columns = [prediction_column(*pair) for pair in pairs]
     predictions = data[ROW_KEYS].join(pd.DataFrame(columns)[prediction_columns])
     summary, yearly = summarize(metrics)
-    out.mkdir(exist_ok=False)
+    out.mkdir(parents=True, exist_ok=False)
     metrics.to_csv(out / "metrics.csv", index=False)
     summary.to_csv(out / "summary.csv")
     predictions.to_csv(out / "predictions.csv", index=False)

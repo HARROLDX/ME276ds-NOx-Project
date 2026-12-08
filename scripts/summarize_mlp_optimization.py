@@ -56,7 +56,7 @@ def verify_reused(rows, predictions, data, stage, seeds):
 
 
 def read_results(folder, prefix=""):
-    source = ROOT / "results" / folder
+    source = ROOT / "runs/keras" / folder
     return (pd.read_csv(source / f"{prefix}metrics.csv", float_precision="round_trip"),
             pd.read_csv(source / f"{prefix}predictions.csv", float_precision="round_trip"))
 
@@ -101,7 +101,7 @@ def evaluate_pair(data, stage, seed, choice):
             test_prediction = model.predict(x_test)
 
             estimator = model.regressor_.named_steps["model"]
-            count = sum(array.size for array in [*estimator.coefs_, *estimator.intercepts_])
+            count = estimator.model_.count_params()
             if count != settings["Trainable Parameters"]:
                 raise ValueError(f"Unexpected parameter count for stage {stage}")
             row = {**settings, "Seed": seed, "Test Year": year,
@@ -187,7 +187,7 @@ def plot_results(summary, yearly, out):
 
 
 def main():
-    out = ROOT / "results/mlp-optimization-summary"
+    out = ROOT / "runs/keras/mlp-optimization-summary"
     if out.exists():
         raise FileExistsError(f"Results directory already exists: {out}")
     choice = json.loads((ROOT / "configs/fixed_models.json").read_text())["mlp"]
@@ -214,7 +214,7 @@ def main():
     pd.testing.assert_index_equal(metrics.index, expected)
     metrics = metrics.reset_index()
     summary, yearly = summarize(metrics)
-    out.mkdir(exist_ok=False)
+    out.mkdir(parents=True, exist_ok=False)
     metrics.to_csv(out / "metrics.csv", index=False)
     summary.to_csv(out / "summary.csv", index=False)
     plot_results(summary, yearly, out)

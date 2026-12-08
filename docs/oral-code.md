@@ -1,5 +1,7 @@
 # Oral exam · 答辩代码入口
 
+**当前 Keras 附件**：[主 Notebook](../code.ipynb) · [长实验 Notebook](../other/full_experiments.ipynb) · [Keras 回归器和中文注释](../src/nox_project/keras_regression.py)。分数及逐折结果见 [Keras 实测表](../results/keras-course)。下列原筛选与消融记录仍可用于说明实验设计。
+
 点击题目后的文件即可在 GitHub 跳到实际代码。所有成员都应能解释整张表。
 
 ## Rongqian Zhang · 数据和 OLS

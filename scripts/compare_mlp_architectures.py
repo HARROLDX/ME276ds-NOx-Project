@@ -101,7 +101,7 @@ def plot_results(metrics, summary, out):
 
 
 def main():
-    out = ROOT / "results/mlp-architecture-loyo"
+    out = ROOT / "runs/keras/mlp-architecture-loyo"
     if out.exists():
         raise FileExistsError(f"Results directory already exists: {out}")
     choice = json.loads((ROOT / "configs/fixed_models.json").read_text())["mlp"]
@@ -115,7 +115,7 @@ def main():
     metrics = pd.DataFrame(rows)
     predictions = pd.concat(prediction_frames, ignore_index=True)
     summary = summarize(metrics, predictions)
-    out.mkdir(exist_ok=False)
+    out.mkdir(parents=True, exist_ok=False)
     metrics.to_csv(out / "metrics.csv", index=False)
     summary.to_csv(out / "summary.csv", index=False)
     predictions.to_csv(out / "predictions.csv", index=False)

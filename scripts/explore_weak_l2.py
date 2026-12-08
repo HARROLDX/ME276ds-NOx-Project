@@ -16,7 +16,7 @@ PENALTIES = (0, 0.0001, 0.0005, 0.001, 0.002, 0.003, 0.005, 0.0075)
 
 def evaluate(job):
     alpha, seed = job
-    study = json.loads((ROOT / "results/staged-four-architectures-s276/study.json").read_text())
+    study = json.loads((ROOT / "runs/keras/staged-four-architectures-s276/study.json").read_text())
     base = next(row for row in study["rows"] if row["id"] == study["best_inputs"])
     features = base["features"]
     history, recent = load_development(ROOT)
@@ -32,7 +32,7 @@ def evaluate(job):
 
 
 def main():
-    out = ROOT / "runs/weak-l2-s276"
+    out = ROOT / "runs/keras/weak-l2-s276"
     out.mkdir(parents=True, exist_ok=False)
     with ProcessPoolExecutor(max_workers=2) as pool:
         screen = list(pool.map(evaluate, [(alpha, 276) for alpha in PENALTIES]))

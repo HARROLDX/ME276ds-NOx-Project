@@ -19,7 +19,9 @@
 | 4 · 4:30–5:35 | Jiawei Xia | With nine inputs and α = 0.01, compare 8, 32, 64 and 64 → 32 hidden units. Eight units lead on late-2015 test RMSE (7.861). | 依次看训练与测试误差，解释为什么九输入路线继续用 8 节点。 |
 | 5 · 5:35–6:45 | Bowen Xie | Refit each one-sensor removal. Dropping AFDP helps the eight-unit model in both evaluations. | 固定 8 节点，说明为什么每去掉一个输入都要重训。去掉 AFDP 后，单时段与留一年平均 RMSE 都下降。 |
 | 6 · 6:45–7:45 | Jiawei Xia | L2 discourages large weights. α = 0.003 leads the single-period test at seed 276; zero slightly leads at 277/278. The expanded leave-one-year-out search favors 0.5. | 用 L2 解释大权重受到惩罚。区分原种子、追加种子和按年比较三个结果。 |
-| 7 · 7:45–9:30 | Zhuoqun Yang | Read the two single-period rows, then the separate five-year, three-seed result (6.919 RMSE, 5.131 MAE, 0.569 R²). The folds also informed selection. End with a fresh-period test and an operator pilot against maintenance logs. | 报出主线和归档两行对比，再讲另一张表的五年、三种子均值。说明 2014 年最难、这些折也用于选参。最后说如何用新时段和检修记录检验现场价值。 |
+| 7 · 7:45–9:30 | Zhuoqun Yang | Present the Keras refits. Late-2015 RMSE was 7.965 for eight hidden units and 7.009 for the 32-unit alternative. The eight-unit cross-year model averaged 7.351 across five years and three seeds. Discuss 2014 and the need for a fresh period. | 先讲晚期 2015 的两个 Keras 配置，再讲跨年平均 7.351。2014 年最难，三种子平均 RMSE 9.644。最后讲如何用全新时段及检修记录验证。 |
+
+Pages 3–6 show the archived comparisons that informed the Keras settings on page 7. 第 3–6 页的历史对比说明第 7 页 Keras 实验的配置来源。
 
 **Code to display during questions · 问答时可打开的代码**
 

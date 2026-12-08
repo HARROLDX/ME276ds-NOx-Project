@@ -24,7 +24,7 @@ MODELS = {
 
 
 def main():
-    out = ROOT / "results/year-comparison-2014"
+    out = ROOT / "runs/keras/year-comparison-2014"
     if out.exists():
         raise FileExistsError(f"Results directory already exists: {out}")
     choices = json.loads((ROOT / "configs/fixed_models.json").read_text())
@@ -67,7 +67,7 @@ def main():
         predictions[key] = test_prediction
 
     metrics = pd.DataFrame(rows)
-    out.mkdir(exist_ok=False)
+    out.mkdir(parents=True, exist_ok=False)
     metrics.to_csv(out / "metrics.csv", index=False)
     predictions.to_csv(out / "predictions.csv", index=False)
     print(metrics.to_string(index=False, float_format="{:.6f}".format))

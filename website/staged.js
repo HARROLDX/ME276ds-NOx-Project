@@ -11,12 +11,12 @@ const copy = {
   turbine: ["Combustion and turbine", "燃烧与涡轮"], exhaust: ["Exhaust measurement", "排气实测"],
   use: ["For each hour, compare the estimate with the exhaust monitor. If a gap persists, check sensor calibration and recent changes in operating conditions.", "逐小时比较估计值与排放仪读数。若差距持续，值班人员可检查传感器校准记录和近期工况变化。"],
   source: ["Open the UCI dataset ↗", "查看 UCI 原始数据集 ↗"],
-  main: ["Main experiment", "主实验"], compare: ["Four models. Three training windows.", "四种模型，三个训练窗口。"],
+  main: ["Historical scikit-learn experiment · Main experiment", "历史 scikit-learn 实验 · 主实验"], compare: ["Four models. Three training windows.", "四种模型，三个训练窗口。"],
   protocol: ["The three training windows share 3,692 test records from late 2015. We rank models by RMSE (mg/m³), which gives larger misses more weight.", "三个训练窗口共用 2015 年后半段的 3,692 条测试记录。按 RMSE（mg/m³）比较模型，它对大误差的惩罚更重。"],
   window: ["Training window", "训练窗口"], metric: ["Test metric", "测试指标"],
-  ext1: ["Extension 1", "拓展实验 1"], architecture: ["Changing the MLP architecture", "改变MLP结构"],
-  ext2: ["Extension 2", "拓展实验 2"], inputs: ["Feature selection", "特征选择"],
-  ext3: ["Extension 3", "拓展实验 3"], l2: ["Can regularization improve performance?", "正则化是否能带来更好的表现"],
+  ext1: ["Historical scikit-learn experiment · Extension 1", "历史 scikit-learn 实验 · 拓展实验 1"], architecture: ["Changing the MLP architecture", "改变MLP结构"],
+  ext2: ["Historical scikit-learn experiment · Extension 2", "历史 scikit-learn 实验 · 拓展实验 2"], inputs: ["Feature selection", "特征选择"],
+  ext3: ["Historical scikit-learn experiment · Extension 3", "历史 scikit-learn 实验 · 拓展实验 3"], l2: ["Can regularization improve performance?", "正则化是否能带来更好的表现"],
 };
 const windows = {
   expanded: ["2011–2014 + first half of 2015", "2011–2014 + 2015 前半段"],

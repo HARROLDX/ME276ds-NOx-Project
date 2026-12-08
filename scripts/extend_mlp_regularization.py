@@ -21,7 +21,7 @@ DISPLAY_COLUMNS = [
 
 
 def load_previous_results(data):
-    previous = ROOT / "results/mlp-regularization-loyo"
+    previous = ROOT / "runs/keras/mlp-regularization-loyo"
     metrics = pd.read_csv(previous / "metrics.csv", float_precision="round_trip")
     predictions = pd.read_csv(previous / "predictions.csv", float_precision="round_trip")
     expected = pd.MultiIndex.from_product([ALPHAS, SEEDS, YEARS], names=FOLD_KEYS)
@@ -71,7 +71,7 @@ def plot_curves(summary, out):
 
 
 def main():
-    out = ROOT / "results/mlp-regularization-extended-loyo"
+    out = ROOT / "runs/keras/mlp-regularization-extended-loyo"
     if out.exists():
         raise FileExistsError(f"Results directory already exists: {out}")
     choice = json.loads((ROOT / "configs/fixed_models.json").read_text())["mlp"]
@@ -102,7 +102,7 @@ def main():
     combined_metrics = pd.concat([old_metrics, new_metrics], ignore_index=True)
     combined_predictions = old_predictions.join(new_predictions)
     summary, seeds, years = summarize(combined_metrics, combined_predictions)
-    out.mkdir(exist_ok=False)
+    out.mkdir(parents=True, exist_ok=False)
     new_metrics.to_csv(out / "new_metrics.csv", index=False)
     data[ROW_KEYS].join(new_predictions).to_csv(out / "new_predictions.csv", index=False)
     summary.to_csv(out / "summary.csv", index=False)

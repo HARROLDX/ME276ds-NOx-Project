@@ -98,7 +98,7 @@ def plot_results(metrics, summary, out):
 
 
 def main():
-    out = ROOT / "results/leave-one-year-out"
+    out = ROOT / "runs/keras/leave-one-year-out"
     if out.exists():
         raise FileExistsError(f"Results directory already exists: {out}")
     choices = json.loads((ROOT / "configs/fixed_models.json").read_text())
@@ -112,7 +112,7 @@ def main():
 
     metrics = pd.DataFrame(rows)
     summary = summarize(metrics)
-    out.mkdir(exist_ok=False)
+    out.mkdir(parents=True, exist_ok=False)
     metrics.to_csv(out / "metrics.csv", index=False)
     summary.to_csv(out / "summary.csv", index=False)
     pd.concat(predictions, ignore_index=True).to_csv(out / "predictions.csv", index=False)

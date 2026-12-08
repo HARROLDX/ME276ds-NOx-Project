@@ -70,6 +70,8 @@ def provenance(root):
                 "pandas",
                 "scipy",
                 "scikit-learn",
+                "tensorflow",
+                "keras",
                 "matplotlib",
                 "joblib",
                 "threadpoolctl",

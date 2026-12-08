@@ -16,7 +16,7 @@ SEED = 276
 
 
 def main():
-    out = ROOT / "runs/staged-four-architectures-s276"
+    out = ROOT / "runs/keras/staged-four-architectures-s276"
     out.mkdir(parents=True, exist_ok=False)
     choices = json.loads((ROOT / "configs/fixed_models.json").read_text())
     history, early_2015 = load_development(ROOT)
@@ -56,17 +56,12 @@ def main():
         # 各阶段以同一测试段的 RMSE 排序。这属于探索性筛选，最终配置仍需新时段验证。
         return min(entries, key=lambda row: row["rmse"])
 
-    # The main models and evaluation protocol are unchanged in this revision.
-    prior = ROOT / "results/staged-s276"
-    previous = json.loads((prior / "study.json").read_text())
-    main_rows = [row for row in previous["rows"] if row["stage"] == "main"]
-    baseline_predictions = pd.read_csv(prior / "test_predictions.csv")
-    if predictions[["row_id", "year"]].to_numpy().tolist() != baseline_predictions[["row_id", "year"]].to_numpy().tolist():
-        raise ValueError("Archived main predictions do not match the test rows")
-    for row in main_rows:
-        predictions[row["id"]] = baseline_predictions[row["id"]].to_numpy()
-    rows.extend(main_rows)
-    # Refit the complete structure and downstream comparisons.
+    # 框架改变后，三个窗口的主模型也重训，避免把旧 MLP 的数字混进新比较。
+    main_rows = [
+        evaluate("main", name, window, name, choices[name]["features"], choices[name]["params"])
+        for window in windows
+        for name in ("ols", "random_forest", "gradient_boosting", "mlp")
+    ]
     best_main = winner(main_rows)
     mlp_base = winner([row for row in main_rows if row["model"] == "mlp"])
     window = mlp_base["window"]

@@ -19,7 +19,7 @@ ABLATIONS = {f"Drop {feature}": [name for name in FEATURES if name != feature]
 
 
 def load_baseline(data):
-    source = ROOT / "results/mlp-architecture-loyo"
+    source = ROOT / "runs/keras/mlp-architecture-loyo"
     metrics = pd.read_csv(source / "metrics.csv")
     metrics = metrics.loc[metrics["Architecture"].eq(str(LAYERS))].drop(columns="Architecture")
     metrics.insert(1, "Feature Set", BASELINE)
@@ -97,7 +97,7 @@ def plot_results(deltas, summary, out):
 
 
 def main():
-    out = ROOT / "results/mlp-feature-selection-loyo"
+    out = ROOT / "runs/keras/mlp-feature-selection-loyo"
     if out.exists():
         raise FileExistsError(f"Results directory already exists: {out}")
     choice = json.loads((ROOT / "configs/fixed_models.json").read_text())["mlp"]
@@ -125,7 +125,7 @@ def main():
     yearly = metrics.pivot(index="Feature Set", columns="Test Year", values="Test RMSE")
     deltas = yearly.loc[list(ABLATIONS)].sub(yearly.loc[BASELINE], axis="columns")
 
-    out.mkdir(exist_ok=False)
+    out.mkdir(parents=True, exist_ok=False)
     metrics.to_csv(out / "metrics.csv", index=False)
     summary.to_csv(out / "summary.csv", index=False)
     predictions.to_csv(out / "predictions.csv", index=False)

@@ -34,7 +34,7 @@ def prediction_column(alpha, seed):
 
 
 def load_baseline(data):
-    source = ROOT / "results/mlp-feature-selection-loyo"
+    source = ROOT / "runs/keras/mlp-feature-selection-loyo"
     rows = pd.read_csv(source / "metrics.csv", float_precision="round_trip")
     rows = rows.loc[rows["Feature Set"].eq("Drop AFDP")].drop(columns="Feature Set")
     pred = pd.read_csv(source / "predictions.csv", usecols=[*ROW_KEYS, "Drop AFDP"],
@@ -163,7 +163,7 @@ def plot_results(summary, seeds, years, out):
 
 
 def main():
-    out = ROOT / "results/mlp-regularization-loyo"
+    out = ROOT / "runs/keras/mlp-regularization-loyo"
     if out.exists():
         raise FileExistsError(f"Results directory already exists: {out}")
     choice = json.loads((ROOT / "configs/fixed_models.json").read_text())["mlp"]
@@ -194,7 +194,7 @@ def main():
     predictions = data[ROW_KEYS].join(pd.DataFrame({prediction_column(*pair): columns[prediction_column(*pair)]
                                                    for pair in pairs}))
     summary, seeds, years = summarize(metrics, predictions)
-    out.mkdir(exist_ok=False)
+    out.mkdir(parents=True, exist_ok=False)
     metrics.to_csv(out / "metrics.csv", index=False)
     summary.to_csv(out / "summary.csv", index=False)
     seeds.to_csv(out / "seed_summary.csv", index=False)

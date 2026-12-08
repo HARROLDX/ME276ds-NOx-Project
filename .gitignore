@@ -10,3 +10,5 @@ work/
 .env
 .env.*
 *.joblib
+
+/other/keras_*_refits.csv

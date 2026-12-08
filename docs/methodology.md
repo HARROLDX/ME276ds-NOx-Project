@@ -4,6 +4,18 @@ The model estimates hourly NOₓ concentration (mg/m³) from conditions recorded
 
 模型根据同一小时的环境和机组工况估计 NOₓ 浓度（mg/m³）。运行人员可以将估计值与仪表读数对照，发现偏差后复核设备与记录。数据来自土耳其西北部同一电厂的一台燃气轮机。五个年度文件共 36,733 条记录，保留了时间顺序。
 
+## Current Keras results · 本次 Keras 实测
+
+| Split / 划分 | Inputs, hidden layer, α / 输入、隐藏层、L2 | RMSE | MAE | R² |
+|---|---|---:|---:|---:|
+| Last half of 2015 / 2015 后半 | 8, 8, 0.003 | 7.965 | 6.542 | 0.165 |
+| Last half of 2015 / 2015 后半 | 8, 32, 0 | 7.009 | 5.655 | 0.354 |
+| Five held-out years × three seeds / 五年 × 三种子 | 8, 8, 0.5 | 7.351 | 5.475 | 0.504 |
+
+All three configurations omit AFDP. The cross-year row averages fold scores. 在相同任务上更换框架后，数字需要实测。上述三行均来自 TensorFlow/Keras 的独立训练。[Measured results / 实测记录](../results/keras-course)
+
+## Historical experiments · 历史实验
+
 | Data use / 数据用途 | Training / 训练 | Evaluation / 评估 |
 |---|---|---|
 | Historical model selection / 早期选参 | 2011–2014 · 29,349 | Validation / 验证：2015 first 3,692 rows / 前 3,692 条 |

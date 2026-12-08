@@ -80,9 +80,28 @@ def test_all_candidates_clone_and_remain_unfitted():
             with pytest.raises(NotFittedError):
                 check_is_fitted(model)
             if name == "mlp":
-                assert not model.regressor.named_steps["model"].early_stopping
+                assert model.regressor.named_steps["model"].__class__.__name__ == "KerasRegressor"
             if name == "random_forest":
                 assert model.n_jobs == 1
+
+
+def test_keras_pipeline_scales_training_rows_and_restores_predictions(tmp_path):
+    import joblib
+
+    train = pd.DataFrame({"AT": [-2., -1., 1., 2.], "AP": [9., 8., 11., 12.]})
+    y = np.array([42., 49., 55., 62.])
+    held = pd.DataFrame({"AT": [80., 92.], "AP": [100., 102.]})
+    estimator = build_model("mlp", {"hidden_layer_sizes": (8,), "max_iter": 2}, 276)
+    estimator.fit(train, y)
+    fitted = estimator.regressor_.named_steps["model"]
+    assert fitted.model_.count_params() == 33
+    np.testing.assert_allclose(estimator.regressor_.named_steps["scale"].mean_, train.mean())
+    np.testing.assert_allclose(estimator.transformer_.mean_, y.mean())
+    prediction = estimator.predict(held)
+    assert prediction.shape == (2,) and np.isfinite(prediction).all()
+    model_file = tmp_path / "regression.joblib"
+    joblib.dump(estimator, model_file)
+    np.testing.assert_allclose(joblib.load(model_file).predict(held), prediction)
 
 
 def test_dry_run_does_not_fit():
