@@ -16,7 +16,7 @@
 | 3 · 3:15–3:40 | Bowen Xie | Bootstrap trees: train 3.102, validation 9.939. | 用训练和验证的差距解释随机森林。 |
 | 3 · 3:40–4:05 | Zhuoqun Yang | Each boosting tree fits the residual. Validation RMSE is 8.609. | 梯度提升逐步拟合残差。 |
 | 3 · 4:05–4:30 | Jiawei Xia | The 32-unit Keras MLP wins the two longer windows at 10.221 and 7.843. That motivates the following MLP experiments. | MLP 在两个较长窗口领先，因此继续研究其结构、输入与正则化。 |
-| 4 · 4:30–5:35 | Jiawei Xia | Show the four nine-input widths at α=0.01. Server refits put 64→32 first at 7.738 late-2015 RMSE. | 固定九输入和惩罚，比较四种结构。 |
+| 4 · 4:30–5:35 | Jiawei Xia | Introduce the four architectures and four sensor sets. Fix α=0.01, then score all sixteen on early-2015 validation. | 介绍四种结构和四种输入组合。固定 α=0.01，全部用前半段评分。 |
 | 5 · 5:35–6:45 | Bowen Xie | Cross every architecture with all sensors and three omission choices. Validation selects 32 units without AFDP and CDP. | 四结构各试四种输入组合，前半段验证选出 32 节点、去掉两项。 |
 | 6 · 6:45–7:45 | Jiawei Xia | Fix structure and inputs. Compare α=0.01 with zero on validation (7.7682 vs 7.8341). | 固定结构和传感器，用前半段验证比较弱 L2 与零惩罚。 |
 | 7 · 7:45–9:30 | Zhuoqun Yang | The locked setting scores 7.244 in late 2015 and averages 7.524 across five years and three seeds. | 同一配置分别做后期测试和跨年检验。 |

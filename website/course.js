@@ -21,11 +21,6 @@ function table(headers,values,highlight=-1) {
   return '<div class="scroll"><table class="study-table"><thead><tr>'+headers.map(v=>'<th>'+v+'</th>').join('')+
     '</tr></thead><tbody>'+values.map((row,i)=>'<tr'+(i===highlight?' class="chosen"':'')+'>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
-function fitTable(rows,name,digits=3){
-  const lowest=Math.min(...rows.map(r=>r.rmse));
-  return table([tr("Configuration","配置"),tr("Train RMSE","训练 RMSE"),tr("Test RMSE","测试 RMSE"),tr("Test MAE","测试 MAE"),tr("Test R²","测试 R²")],
-    rows.map(row=>[name(row),n(row.train_rmse,digits),n(row.rmse,digits),n(row.mae,digits),n(row.r2,digits)]),rows.findIndex(r=>r.rmse===lowest));
-}
 const windows = ["2013","2014","expanded"];
 const families = ["ols","random_forest","gradient_boosting","mlp"];
 const windowLabel = key=>({
@@ -82,17 +77,13 @@ function render(){
   const metricTitle=split=>split==="validation"?tr("Validation RMSE","验证 RMSE"):tr("Test RMSE","测试 RMSE");
   const rows=(source,split)=>source.filter(r=>r.split===split);
   const matrix=rows(sensorGrid,"validation");
-  const lateGrid=rows(sensorGrid,"late2015");
-  const architectures=lateGrid.filter(r=>r.omitted==="none");
-  $("architecture-results").innerHTML=fitTable(architectures,shape);
-  const archWin=architectures.reduce((a,b)=>a.rmse<b.rmse?a:b);
-  $("architecture-note").textContent=tr("With nine inputs, "+shape(archWin)+" has the lowest late-2015 RMSE ("+n(archWin.rmse)+").",
-    "固定九项输入时，"+shape(archWin)+" 的 2015 年后半段 RMSE 最低（"+n(archWin.rmse)+"）。");
   const omissions=["none","AFDP","CDP","AFDP+CDP"];
   const widths=["8","32","64","64-32"];
   $("inputs-results").innerHTML=table([metricTitle("validation"),...omissions.map(sensors)],
-    widths.map(w=>[shape({widths:w}),...omissions.map(o=>n(matrix.find(r=>r.widths===w&&r.omitted===o).rmse))]),
-    widths.indexOf(best.widths));
+    widths.map(w=>[shape({widths:w}),...omissions.map(o=>{
+      const score=n(matrix.find(r=>r.widths===w&&r.omitted===o).rmse);
+      return w===best.widths&&o===best.omitted?"<strong>"+score+"</strong>":score;
+    })]));
   $("inputs-note").textContent=tr("Validation selected "+shape(best)+" units, "+sensors(best.omitted)+" ("+n(best.rmse)+" mg/m³).",
     "前半段验证选出 "+shape(best)+" 节点、"+sensors(best.omitted)+"（"+n(best.rmse)+" mg/m³）。");
   const sweep=rows(l2Sweep,"validation");
