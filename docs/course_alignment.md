@@ -12,10 +12,10 @@
 |---|---|---|---|
 | 1 · 0:00–1:00 | Rongqian Zhang | An operator sees an unexpected NOₓ reading. Use same-hour sensor data for a second estimate, then investigate a persistent gap. | 从异常排放读数开场。用同一小时的工况估计浓度，若与仪表持续不符，再核查工况和传感器。 |
 | 2 · 1:00–2:25 | Rongqian Zhang | Follow the air path through the turbine. Identify the nine inputs, measured NOₓ, CO exclusion, and the single-plant data source. | 沿流程图讲九项输入和实测 NOₓ。CO 保留在原始数据中，但模型只用环境和机组读数。 |
-| 3 · 2:25–3:15 | Rongqian Zhang | Explain the early-2015 validation block. OLS gives 8.190 RMSE. | 用四模型共同的验证集解释线性基线和 RMSE。 |
+| 3 · 2:25–3:15 | Rongqian Zhang | Introduce the three training windows and common late-2015 test. OLS wins the shortest window at 11.882. | 解释三个训练窗口与统一测试集，最短窗口线性回归第一。 |
 | 3 · 3:15–3:40 | Bowen Xie | Bootstrap trees: train 3.102, validation 9.939. | 用训练和验证的差距解释随机森林。 |
 | 3 · 3:40–4:05 | Zhuoqun Yang | Each boosting tree fits the residual. Validation RMSE is 8.609. | 梯度提升逐步拟合残差。 |
-| 3 · 4:05–4:30 | Jiawei Xia | The 32-unit Keras baseline gives 9.220 on early validation. | 说明 Keras 的隐藏层和连续输出。 |
+| 3 · 4:05–4:30 | Jiawei Xia | The 32-unit Keras MLP wins the two longer windows at 10.221 and 7.843. That motivates the following MLP experiments. | MLP 在两个较长窗口领先，因此继续研究其结构、输入与正则化。 |
 | 4 · 4:30–5:35 | Jiawei Xia | Fix nine sensors and α=0.01. Two layers (64→32) have the lowest late-2015 RMSE of the four at 7.564. | 四档只改结构，双层在这组记录上领先。 |
 | 5 · 5:35–6:45 | Bowen Xie | With eight hidden units, removing AFDP raises RMSE from 7.748 to 7.965. | 保持模型和数据一致，用删列重训衡量传感器的预测贡献。 |
 | 6 · 6:45–7:45 | Jiawei Xia | At seed 276, α=0.003 and 0.01 give 7.9647 and 7.9651. The difference is small. | 对比四档惩罚，说明弱惩罚两档的误差接近。 |

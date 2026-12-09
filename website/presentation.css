@@ -53,3 +53,7 @@ html[lang="en"] .zh-only, html[lang^="zh"] .en-only { display:none; }
   .paged #study .turbine-stage { padding-bottom:0; }
   .paged #study details { margin-top:10px; padding-top:8px; }
 }
+
+#comparison .comparison-switch { margin-top:14px; }
+#comparison .evidence-columns { margin-top:9px; }
+#comparison .bar-zero { position:absolute; height:100%; width:1px; background:#7e8ba0; }

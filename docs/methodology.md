@@ -17,3 +17,5 @@ All three configurations omit AFDP. The cross-year row averages fold scores. 上
 We trained four models on 2011–2014 and scored the first 3,692 records of 2015. Validation RMSE was 8.190 for OLS, 9.939 for random forest, 8.609 for boosting and 9.220 for the 32-unit Keras MLP. For the architecture, AFDP and penalty comparisons, we added these 3,692 rows to training and scored the last 3,692 rows of 2015. Each sensitivity comparison changes one setting at a time. The cross-year study independently fits a prespecified eight-unit model for five held-out years and three seeds.
 
 四模型验证使用 2015 年前半段；比较网络结构、传感器与 L2 时把前半段加入训练，改在后半段评估。固定九输入和 α=0.01 时，64→32 在四种结构中最低（7.564）。固定 8 节点时，保留 AFDP 为 7.748，去掉为 7.965。另一项跨年实验用固定配置，五个年份分别留出，每折跑三个种子。
+
+On the same 3,692 late-2015 test rows, OLS led the shortest training window (RMSE 11.882). The fixed 32-unit Keras MLP led both longer windows (10.221 and 7.843). This motivated the architecture, sensor and penalty comparisons. [Three-window results](../results/keras-course/three_windows.csv)
