@@ -57,3 +57,29 @@ html[lang="en"] .zh-only, html[lang^="zh"] .en-only { display:none; }
 #comparison .comparison-switch { margin-top:14px; }
 #comparison .evidence-columns { margin-top:9px; }
 #comparison .bar-zero { position:absolute; height:100%; width:1px; background:#7e8ba0; }
+
+.design-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,3vw,34px);
+  margin:clamp(18px,3vh,32px) 0;
+}
+.design-panel {
+  padding:clamp(16px,2.8vw,28px); border:1px solid #d5deeb;
+  border-radius:18px; background:#f5f8fd;
+}
+.design-panel h3 { margin-bottom:12px; }
+.design-options {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+  margin:0; padding:0; list-style:none;
+}
+.design-options li { min-width:0; padding:9px 13px; background:#e7eef9; border-radius:9px; }
+.design-options strong { display:block; font-size:clamp(17px,2vw,25px); line-height:1.25; }
+.design-options li > span { font-size:clamp(13px,1.4vw,17px); color:#46576a; }
+#architecture .design-rule { margin-top:0; }
+#regularization .study-table { max-width:850px; margin-top:10px; }
+#regularization .study-table th,#regularization .study-table td {
+  padding-block:4px; font-variant-numeric:tabular-nums;
+}
+@media(max-width:620px) {
+  .design-grid { grid-template-columns:1fr; }
+  .design-options li { padding:7px 9px; }
+}

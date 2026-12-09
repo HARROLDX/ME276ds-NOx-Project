@@ -74,12 +74,11 @@ function render(){
   const shape=row=>row.widths.replaceAll("-", " → ");
   const sensors=key=>key==="none"?tr("All 9 inputs","保留全部九项"):
     tr("Omit ","去掉 ")+key.replace("+"," + ");
-  const metricTitle=split=>split==="validation"?tr("Validation RMSE","验证 RMSE"):tr("Test RMSE","测试 RMSE");
   const rows=(source,split)=>source.filter(r=>r.split===split);
   const matrix=rows(sensorGrid,"validation");
   const omissions=["none","AFDP","CDP","AFDP+CDP"];
   const widths=["8","32","64","64-32"];
-  $("inputs-results").innerHTML=table([metricTitle("validation"),...omissions.map(sensors)],
+  $("inputs-results").innerHTML=table([tr("MLP configuration","MLP 配置"),...omissions.map(sensors)],
     widths.map(w=>[shape({widths:w}),...omissions.map(o=>{
       const score=n(matrix.find(r=>r.widths===w&&r.omitted===o).rmse);
       return w===best.widths&&o===best.omitted?"<strong>"+score+"</strong>":score;
@@ -89,17 +88,15 @@ function render(){
   const sweep=rows(l2Sweep,"validation");
   const sweepTest=rows(l2Sweep,"late2015");
   const lateZero=sweepTest.find(r=>r.alpha===0);
-  const shown=sweep.filter(r=>[0,chosen.alpha,0.01].includes(r.alpha));
+  const penalties=[...sweep].sort((a,b)=>a.alpha-b.alpha);
   $("l2-results").innerHTML=table(["α",tr("Validation RMSE","验证 RMSE"),tr("Late-2015 RMSE","后半段 RMSE")],
-    shown.map(r=>[r.alpha,n(r.rmse,5),n(sweepTest.find(t=>t.alpha===r.alpha).rmse,5)]),shown.findIndex(r=>r.alpha===chosen.alpha));
+    penalties.map(r=>[r.alpha,n(r.rmse,5),n(sweepTest.find(t=>t.alpha===r.alpha).rmse,5)]),penalties.findIndex(r=>r.alpha===chosen.alpha));
   const qualifies=chosen.rmse<zero.rmse;
   $("l2-note").textContent=qualifies?
-    tr("α = "+chosen.alpha+" beats zero on validation. The full sweep is available below.",
-       "α = "+chosen.alpha+" 在验证集上优于零惩罚。完整扫参可在下方查看。"):
+    tr("α = "+chosen.alpha+" has the lowest validation RMSE.",
+       "α = "+chosen.alpha+" 的验证 RMSE 最低。"):
     tr("No tested positive α beat zero on validation. The cross-year run evaluates the best positive candidate.",
        "本轮没有非零档在验证上胜过零惩罚；留一年实验单独评估表现最好的非零档。");
-  $("l2-all").innerHTML=table(["α",tr("Validation RMSE","验证 RMSE"),tr("Late-2015 RMSE","后半段 RMSE")],
-    sweep.map(r=>[r.alpha,n(r.rmse,5),n(sweepTest.find(t=>t.alpha===r.alpha).rmse,5)]));
   const scored=sweepTest.find(r=>r.alpha===chosen.alpha);
   $("l2-note").textContent+=tr(" Late-2015 RMSE: "+n(scored.rmse)+" with the selected penalty, "+n(lateZero.rmse)+" with zero.",
       " 后半段 RMSE：入选惩罚 "+n(scored.rmse)+"，零惩罚 "+n(lateZero.rmse)+"。");
