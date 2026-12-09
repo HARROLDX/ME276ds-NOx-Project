@@ -7,12 +7,13 @@ from sklearn.utils.validation import check_is_fitted
 
 class KerasRegressor(RegressorMixin, BaseEstimator):
     def __init__(self, hidden_layer_sizes=(32,), alpha=0.01, learning_rate_init=0.001,
-                 random_state=276, max_iter=500):
+                 random_state=276, max_iter=500, activation="relu"):
         self.hidden_layer_sizes = hidden_layer_sizes
         self.alpha = alpha
         self.learning_rate_init = learning_rate_init
         self.random_state = random_state
         self.max_iter = max_iter
+        self.activation = activation
 
     def fit(self, X, y):
         import tensorflow as tf
@@ -28,7 +29,9 @@ class KerasRegressor(RegressorMixin, BaseEstimator):
         # 同一个 alpha 在两种实现中的损失约定可能不同，模型更换后必须重新测量。
         penalty = tf.keras.regularizers.L2(self.alpha / len(x))
         for width in self.hidden_layer_sizes:
-            model.add(tf.keras.layers.Dense(width, activation="relu", kernel_regularizer=penalty))
+            model.add(tf.keras.layers.Dense(
+                width, activation=self.activation, kernel_regularizer=penalty
+            ))
         model.add(tf.keras.layers.Dense(1, kernel_regularizer=penalty))
         model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=self.learning_rate_init),
                       loss="mse", metrics=["mae"])
