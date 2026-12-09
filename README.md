@@ -13,6 +13,9 @@ We estimate hourly NOₓ concentrations from routine gas turbine readings to hel
 
 [Representative notebook](code.ipynb) · [Full experiments](other/full_experiments.ipynb) · [Keras regression code](src/nox_project/keras_regression.py) · [Measured results](results/keras-course)
 
-The Keras model uses hourly sensor readings from the five UCI annual files. On the last 3,692 records of 2015, the eight-unit model without AFDP at α = 0.003 had an RMSE of 7.965 mg/m³. The 32-unit alternative without AFDP or a weight penalty scored 7.009 mg/m³ on those same rows. In a separate comparison, the eight-unit model at α = 0.5 averaged 7.351 mg/m³ over five held-out years and three seeds. Some folds include training years later than the test year.
+On the same 3,692 late-2015 test rows, OLS led the shortest window (RMSE 11.882), and the Keras MLP led both longer windows (10.221 and 7.843).
 
-On the same 3,692 late-2015 test rows, OLS led the shortest training window (RMSE 11.882). The fixed 32-unit Keras MLP led both longer windows (10.221 and 7.843). This motivated the architecture, sensor and penalty comparisons. [Three-window results](results/keras-course/three_windows.csv)
+We crossed four architectures with four pressure-sensor sets. Early-2015 validation selected 32 hidden units, without AFDP and CDP, α = 0.01. At that setting the weak penalty achieved 7.7682 RMSE versus 7.8341 for zero. The locked configuration scored 7.244 in late 2015 and averaged 7.524 over 15 year–seed fits. [Experimental design and results](docs/methodology.md)
+On the same 3,692 late-2015 test rows, OLS led the shortest window (RMSE 11.882), and the Keras MLP led both longer windows (10.221 and 7.843).
+
+We crossed four architectures with four pressure-sensor sets. Early-2015 validation selected 32 hidden units, without AFDP and CDP, α = 0.01. At that setting the weak penalty achieved 7.7682 RMSE versus 7.8341 for zero. The locked configuration scored 7.244 in late 2015 and averaged 7.524 over 15 year–seed fits. [Experimental design and results](docs/methodology.md)

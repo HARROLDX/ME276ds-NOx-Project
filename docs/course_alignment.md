@@ -16,9 +16,9 @@
 | 3 · 3:15–3:40 | Bowen Xie | Bootstrap trees: train 3.102, validation 9.939. | 用训练和验证的差距解释随机森林。 |
 | 3 · 3:40–4:05 | Zhuoqun Yang | Each boosting tree fits the residual. Validation RMSE is 8.609. | 梯度提升逐步拟合残差。 |
 | 3 · 4:05–4:30 | Jiawei Xia | The 32-unit Keras MLP wins the two longer windows at 10.221 and 7.843. That motivates the following MLP experiments. | MLP 在两个较长窗口领先，因此继续研究其结构、输入与正则化。 |
-| 4 · 4:30–5:35 | Jiawei Xia | Fix nine sensors and α=0.01. Two layers (64→32) have the lowest late-2015 RMSE of the four at 7.564. | 四档只改结构，双层在这组记录上领先。 |
-| 5 · 5:35–6:45 | Bowen Xie | With eight hidden units, removing AFDP raises RMSE from 7.748 to 7.965. | 保持模型和数据一致，用删列重训衡量传感器的预测贡献。 |
-| 6 · 6:45–7:45 | Jiawei Xia | At seed 276, α=0.003 and 0.01 give 7.9647 and 7.9651. The difference is small. | 对比四档惩罚，说明弱惩罚两档的误差接近。 |
-| 7 · 7:45–9:30 | Zhuoqun Yang | Late-2015 RMSE is 7.965 or 7.009 depending on configuration. The separate five-year, three-seed mean is 7.351. End with a fresh-period test. | 区分相同后期测试行上的两项结果和留一年均值。2014 年最难，平均 9.644。 |
+| 4 · 4:30–5:35 | Jiawei Xia | Show the four nine-input widths at α=0.01. Server refits put 64→32 first at 7.738 late-2015 RMSE. | 固定九输入和惩罚，比较四种结构。 |
+| 5 · 5:35–6:45 | Bowen Xie | Cross every architecture with all sensors and three omission choices. Validation selects 32 units without AFDP and CDP. | 四结构各试四种输入组合，前半段验证选出 32 节点、去掉两项。 |
+| 6 · 6:45–7:45 | Jiawei Xia | Fix structure and inputs. Compare α=0.01 with zero on validation (7.7682 vs 7.8341). | 固定结构和传感器，用前半段验证比较弱 L2 与零惩罚。 |
+| 7 · 7:45–9:30 | Zhuoqun Yang | The locked setting scores 7.244 in late 2015 and averages 7.524 across five years and three seeds. | 同一配置分别做后期测试和跨年检验。 |
 
 [Bilingual speaking script and questions · 双语讲稿与问答](https://docs.google.com/presentation/d/1T0Dqq5FU1YMs5B2vm9mZyaoUkysidAEPGrXqKPsbYnI/edit) · [Code for the oral exam · 口试代码](oral-code.md)

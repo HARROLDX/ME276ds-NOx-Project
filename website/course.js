@@ -11,9 +11,6 @@ const copy = {
 };
 const $ = id => document.getElementById(id);
 const tr = (en,zh) => $("language").value === "zh" ? zh : en;
-const fits = window.COURSE_FITS;
-const late = fits.filter(row=>row.split==="late-expanded" && row.model==="mlp");
-const yearly = fits.filter(row=>row.split.startsWith("year-"));
 const n = (x,digits=3)=>x.toFixed(digits);
 const mean = (arr,key)=>arr.reduce((sum,row)=>sum+row[key],0)/arr.length;
 const modelName = model=>({
@@ -68,8 +65,8 @@ function renderComparison(){
     ["mlp","ols","random_forest","gradient_boosting"].map(f=>modelName(f)+" "+winCounts[f]).join(" · ")+".";
   const transition=modelName(top.family)+tr(" attained the lowest overall RMSE"," 取得最低总体 RMSE")+
     " ("+n(top.rmse)+" mg/m³ · "+windowLabel(top.window)+"). "+
-    tr("MLP led "+winCounts.mlp+" of 3 windows, motivating tests of its hidden layers, inputs and L2 penalty in the longest window.",
-       "MLP 在三个窗口中赢得 "+winCounts.mlp+" 个，因此我们在最长窗口进一步检验它的隐藏层、输入和 L2 惩罚。");
+    tr("MLP led "+winCounts.mlp+" of 3 windows, motivating a closer look at its hidden layers, pressure inputs and L2 penalty.",
+       "MLP 在三个窗口中赢得 "+winCounts.mlp+" 个，因此我们进一步比较它的隐藏层、压力传感器和 L2 惩罚。");
   $("all-windows-note").textContent=winText+" "+transition;
   $("phase-note").textContent+=" "+winText+" "+transition;
 
@@ -77,29 +74,49 @@ function renderComparison(){
 function render(){
   document.querySelectorAll('[data-copy]').forEach(el=>el.textContent=tr(...copy[el.dataset.copy]));
   renderComparison();
-  const architectureOrder=["8","32","64","64,32"];
-  const architectures=late.filter(row=>row.features.length===9)
-    .sort((a,b)=>architectureOrder.indexOf(a.params.hidden_layer_sizes.join(","))-architectureOrder.indexOf(b.params.hidden_layer_sizes.join(",")));
-  $("architecture-results").innerHTML=fitTable(architectures,row=>row.params.hidden_layer_sizes.join(" → ")+" → 1");
-  const bestArchitecture=metric=>architectures.reduce((a,b)=>a[metric]<b[metric]?a:b).params.hidden_layer_sizes.join(" → ");
-  $("architecture-note").textContent=tr("The "+bestArchitecture("rmse")+" configuration has the lowest test RMSE. The "+bestArchitecture("mae")+" configuration has the lowest MAE.",
-    bestArchitecture("rmse")+" 结构的测试 RMSE 最低，"+bestArchitecture("mae")+" 结构的 MAE 最低。");
-  const eight=late.filter(row=>row.features.length===8&&row.params.hidden_layer_sizes.join(",")==="8")
-    .sort((a,b)=>a.params.alpha-b.params.alpha);
-  const full=architectures.find(row=>row.params.hidden_layer_sizes.join(",")==="8"), removed=eight.find(row=>row.params.alpha===0.01);
-  $("inputs-results").innerHTML=fitTable([full,removed],row=>row===full?tr("All 9 inputs","全部九项"):tr("8 inputs · omit AFDP","八项输入 · 去掉 AFDP"));
-  const difference=removed.rmse-full.rmse;
-  $("inputs-note").textContent=tr("Dropping AFDP "+(difference>0?"raises":"lowers")+" test RMSE by ",
-    "去掉 AFDP 后，测试 RMSE "+(difference>0?"上升 ":"下降 "))+n(Math.abs(difference))+" mg/m³.";
-  $("l2-results").innerHTML=fitTable(eight,row=>"α = "+row.params.alpha,4);
-  const ranked=[...eight].sort((a,b)=>a.rmse-b.rmse);
-  $("l2-note").textContent="α = "+ranked[0].params.alpha+tr(" leads α = "," 比 α = ")+ranked[1].params.alpha+
-    tr(" by "," 低 ")+n(ranked[1].rmse-ranked[0].rmse,4)+tr(" mg/m³. This ranking is specific to this split and seed."," mg/m³。此排序对应这个测试段和种子。");
-  const chosen=eight.find(row=>row.params.alpha===0.003);
-  const extra=late.find(r=>r.features.length===8&&r.params.hidden_layer_sizes.join(",")==="32");
+  const {sensorGrid,l2Sweep,crossYear,selection}=window.SENSOR_L2;
+  const {grid_best:best,selected_positive:chosen,zero_control:zero}=selection;
+  const shape=row=>row.widths.replaceAll("-", " → ");
+  const sensors=key=>key==="none"?tr("All 9 inputs","保留全部九项"):
+    tr("Omit ","去掉 ")+key.replace("+"," + ");
+  const metricTitle=split=>split==="validation"?tr("Validation RMSE","验证 RMSE"):tr("Test RMSE","测试 RMSE");
+  const rows=(source,split)=>source.filter(r=>r.split===split);
+  const matrix=rows(sensorGrid,"validation");
+  const lateGrid=rows(sensorGrid,"late2015");
+  const architectures=lateGrid.filter(r=>r.omitted==="none");
+  $("architecture-results").innerHTML=fitTable(architectures,shape);
+  const archWin=architectures.reduce((a,b)=>a.rmse<b.rmse?a:b);
+  $("architecture-note").textContent=tr("With nine inputs, "+shape(archWin)+" has the lowest late-2015 RMSE ("+n(archWin.rmse)+").",
+    "固定九项输入时，"+shape(archWin)+" 的 2015 年后半段 RMSE 最低（"+n(archWin.rmse)+"）。");
+  const omissions=["none","AFDP","CDP","AFDP+CDP"];
+  const widths=["8","32","64","64-32"];
+  $("inputs-results").innerHTML=table([metricTitle("validation"),...omissions.map(sensors)],
+    widths.map(w=>[shape({widths:w}),...omissions.map(o=>n(matrix.find(r=>r.widths===w&&r.omitted===o).rmse))]),
+    widths.indexOf(best.widths));
+  $("inputs-note").textContent=tr("Validation selected "+shape(best)+" units, "+sensors(best.omitted)+" ("+n(best.rmse)+" mg/m³).",
+    "前半段验证选出 "+shape(best)+" 节点、"+sensors(best.omitted)+"（"+n(best.rmse)+" mg/m³）。");
+  const sweep=rows(l2Sweep,"validation");
+  const sweepTest=rows(l2Sweep,"late2015");
+  const lateZero=sweepTest.find(r=>r.alpha===0);
+  const shown=sweep.filter(r=>[0,chosen.alpha,0.01].includes(r.alpha));
+  $("l2-results").innerHTML=table(["α",tr("Validation RMSE","验证 RMSE"),tr("Late-2015 RMSE","后半段 RMSE")],
+    shown.map(r=>[r.alpha,n(r.rmse,5),n(sweepTest.find(t=>t.alpha===r.alpha).rmse,5)]),shown.findIndex(r=>r.alpha===chosen.alpha));
+  const qualifies=chosen.rmse<zero.rmse;
+  $("l2-note").textContent=qualifies?
+    tr("α = "+chosen.alpha+" beats zero on validation. The full sweep is available below.",
+       "α = "+chosen.alpha+" 在验证集上优于零惩罚。完整扫参可在下方查看。"):
+    tr("No tested positive α beat zero on validation. The cross-year run evaluates the best positive candidate.",
+       "本轮没有非零档在验证上胜过零惩罚；留一年实验单独评估表现最好的非零档。");
+  $("l2-all").innerHTML=table(["α",tr("Validation RMSE","验证 RMSE"),tr("Late-2015 RMSE","后半段 RMSE")],
+    sweep.map(r=>[r.alpha,n(r.rmse,5),n(sweepTest.find(t=>t.alpha===r.alpha).rmse,5)]));
+  const scored=sweepTest.find(r=>r.alpha===chosen.alpha);
+  $("l2-note").textContent+=tr(" Late-2015 RMSE: "+n(scored.rmse)+" with the selected penalty, "+n(lateZero.rmse)+" with zero.",
+      " 后半段 RMSE：入选惩罚 "+n(scored.rmse)+"，零惩罚 "+n(lateZero.rmse)+"。");
+  const config=shape(chosen)+" · "+sensors(chosen.omitted)+" · α = "+chosen.alpha;
   const finalLabels=[tr("Configuration","配置"),"RMSE","MAE","R²"];
-  $("final-late").innerHTML=table(finalLabels,[chosen,extra].map(row=>[row.params.hidden_layer_sizes[0]+tr(" units · α = "," 节点 · α = ")+row.params.alpha,n(row.rmse),n(row.mae),n(row.r2)]),chosen.rmse<extra.rmse?0:1);
-  $("final-years").innerHTML=table(finalLabels,[[tr("8 units · α = 0.5","8 节点 · α = 0.5"),...["rmse","mae","r2"].map(k=>n(mean(yearly,k)))]],0);
+  $("final-late").innerHTML=table(finalLabels,[[config,n(scored.rmse),n(scored.mae),n(scored.r2)]]);
+  const yearly=crossYear.map(r=>({...r,split:"year-"+r.split}));
+  $("final-years").innerHTML=table(finalLabels,[[config,...["rmse","mae","r2"].map(k=>n(mean(yearly,k)))]]);
   const years=[...new Set(yearly.map(r=>r.split.slice(5)))];
   const groups=years.map(y=>({year:y,rmse:mean(yearly.filter(r=>r.split==="year-"+y),"rmse")}));
   const worst=groups.reduce((a,b)=>a.rmse>b.rmse?a:b);
