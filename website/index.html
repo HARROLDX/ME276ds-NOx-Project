@@ -24,10 +24,6 @@
 <div class="kicker"><span class="en-only" lang="en">Model comparison</span><span class="zh-only" lang="zh-CN">模型比较</span></div>
 <h2><span class="en-only" lang="en">Four models. Three training windows.</span><span class="zh-only" lang="zh-CN">四种模型，三个训练窗口。</span></h2>
 <p class="desc"><span class="en-only" lang="en">Each window uses the same nine inputs, model settings and seed (276). All four models predict the same 3,692 late-2015 rows. The Keras MLP has 32 hidden units.</span><span class="zh-only" lang="zh-CN">各窗口均固定九项输入、模型设置和种子（276）。四个模型都用同一批 2015 后期的 3,692 条记录测试。Keras MLP 使用单层 32 节点。</span></p>
-<div class="switch comparison-switch" role="group" aria-label="Evaluation / 评估阶段">
-<button type="button" data-phase="test" aria-pressed="true"><span class="en-only" lang="en">Late-2015 test</span><span class="zh-only" lang="zh-CN">2015 后半测试</span></button>
-<button type="button" data-phase="validation" aria-pressed="false"><span class="en-only" lang="en">Earlier validation</span><span class="zh-only" lang="zh-CN">早期验证</span></button>
-</div>
 <div class="evidence-columns"><div class="primary-comparison">
 <div class="toolbar"><label for="training-window" id="window-label"><span class="en-only" lang="en">Train on</span><span class="zh-only" lang="zh-CN">训练窗口</span></label><select id="training-window" aria-labelledby="window-label"></select>
 <label for="study-metric"><span class="en-only" lang="en">Metric</span><span class="zh-only" lang="zh-CN">指标</span></label><select id="study-metric"><option>RMSE</option><option>MAE</option><option>R²</option></select></div>
