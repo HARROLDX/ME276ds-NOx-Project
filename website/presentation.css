@@ -97,21 +97,14 @@ html[lang="en"] .zh-only, html[lang^="zh"] .en-only { display:none; }
 }
 .summary-flow strong,.summary-flow small { display:block; }
 .summary-flow small { color:#46576a; line-height:1.35; }
-.summary-results {
-  display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:20px;
-}
-.summary-results > * { min-width:0; }
 .summary-table { margin-top:10px; }
 .summary-table th,.summary-table td { padding:5px 8px; }
 .summary-table tbody th { text-align:left; color:inherit; font-weight:500; }
 .summary-table .chosen th { font-weight:700; }
-.summary-note { align-self:start; }
-.summary-score strong { font-size:clamp(18px,2vw,27px); color:#284d88; }
-.summary-score span { margin:0 3px; }
 .summary-sources { margin-top:10px; }
 .summary-sources a { text-decoration:underline; text-underline-offset:2px; }
 @media(max-width:680px) {
-  .summary-flow,.summary-results { grid-template-columns:1fr; }
+  .summary-flow { grid-template-columns:1fr; }
   .summary-flow li:not(:nth-child(3n))::after,.summary-flow li:not(:last-child)::after {
     content:"↓"; right:15px; top:auto; bottom:-16px;
   }
