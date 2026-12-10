@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070a11"><meta name="description" content="276ds-group3 使用五年真实燃气轮机数据，研究九种传感器读数与氮氧化物排放。"><title>燃气轮机 NOₓ 排放预测 · 276ds-group3</title><link rel="stylesheet" href="style.css"><script defer src="particles.js"></script><script defer src="sensor-l2-results.js"></script><script defer src="language.js"></script><script defer src="window-fits.js"></script><script defer src="course.js?v=validation-display"></script><link rel="stylesheet" href="presentation.css?v=validation-display"><script defer src="presentation.js"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070a11"><meta name="description" content="276ds-group3 使用五年真实燃气轮机数据，研究九种传感器读数与氮氧化物排放。"><title>燃气轮机 NOₓ 排放预测 · 276ds-group3</title><link rel="stylesheet" href="style.css"><script defer src="particles.js"></script><script defer src="sensor-l2-results.js"></script><script defer src="language.js"></script><script defer src="window-fits.js"></script><script defer src="course.js?v=validation-display"></script><link rel="stylesheet" href="presentation.css?v=project-summary"><script defer src="presentation.js"></script></head>
 <body><header><nav><a class="brand" href="#top"><i></i> 276ds-group3</a><div><a href="#study"><span class="en-only" lang="en">Study</span><span class="zh-only" lang="zh-CN">数据</span></a><a href="#comparison"><span class="en-only" lang="en">Results</span><span class="zh-only" lang="zh-CN">实验结果</span></a><select id="language" aria-label="Language"><option value="en">English</option><option value="zh">中文</option></select>
 <span class="pager" role="group" aria-label="Pages / 翻页" hidden>
 <button type="button" id="previous-page" disabled>上一页</button>
-<span id="page-count" aria-live="polite" aria-atomic="true">1 / 8</span>
+<span id="page-count" aria-live="polite" aria-atomic="true">1 / 9</span>
 <button type="button" id="next-page">下一页</button>
 </span><button type="button" id="fullscreen" hidden>全屏</button>
 </div></nav></header>
@@ -75,5 +75,28 @@
 </div>
 </div>
 <p class="subtext"><span class="en-only" lang="en">All scores are from the shared development validation block. These comparisons evaluate candidate settings before late-2015 scoring.</span><span class="zh-only" lang="zh-CN">本页分数均来自同一批开发验证记录，用于筛选候选配置。</span></p>
+</section>
+
+<section class="wrap" id="project-summary">
+<h2><span class="en-only" lang="en">Project Summary</span><span class="zh-only" lang="zh-CN">项目总结</span></h2>
+<ol class="summary-flow" aria-label="Experiment workflow / 实验流程">
+<li><strong><span class="en-only" lang="en">Four models × three windows</span><span class="zh-only" lang="zh-CN">四模型 × 三窗口</span></strong><small><span class="en-only" lang="en">MLP led 2 of 3 windows</span><span class="zh-only" lang="zh-CN">MLP 赢了两个窗口</span></small></li><li><strong><span class="en-only" lang="en">Architecture × sensors</span><span class="zh-only" lang="zh-CN">结构 × 传感器</span></strong><small><span class="en-only" lang="en">16 combinations → 32 units, 7 inputs</span><span class="zh-only" lang="zh-CN">16 组 → 32 节点、七输入</span></small></li><li><strong><span class="en-only" lang="en">Weak L2</span><span class="zh-only" lang="zh-CN">弱 L2</span></strong><small><span class="en-only" lang="en">10 settings → α = 0.01</span><span class="zh-only" lang="zh-CN">10 档 → α = 0.01</span></small></li><li><strong><span class="en-only" lang="en">Activation</span><span class="zh-only" lang="zh-CN">激活函数</span></strong><small><span class="en-only" lang="en">ReLU, Tanh, Sigmoid → Tanh</span><span class="zh-only" lang="zh-CN">ReLU、Tanh、Sigmoid → Tanh</span></small></li><li><strong><span class="en-only" lang="en">Feature removal</span><span class="zh-only" lang="zh-CN">再选输入</span></strong><small><span class="en-only" lang="en">Omit GTEP → 6 inputs</span><span class="zh-only" lang="zh-CN">去掉 GTEP → 六输入</span></small></li><li><strong><span class="en-only" lang="en">Evaluate</span><span class="zh-only" lang="zh-CN">检验表现</span></strong><small><span class="en-only" lang="en">Recent-window refits + year holdouts</span><span class="zh-only" lang="zh-CN">近期窗口复训 + 留一年检验</span></small></li>
+</ol>
+<div class="summary-results">
+<div>
+<h3><span class="en-only" lang="en">How test scores changed</span><span class="zh-only" lang="zh-CN">测试指标如何变化</span></h3>
+<p class="subtext"><span class="en-only" lang="en">Same 3,692 late-2015 test rows · averages over seeds 276–278.</span><span class="zh-only" lang="zh-CN">同一批 2015 年后半段测试记录（3,692 条），取种子 276–278 的平均。</span></p>
+<div class="scroll"><table class="study-table summary-table"><thead><tr><th scope="col"><span class="en-only" lang="en">MLP stage</span><span class="zh-only" lang="zh-CN">MLP 阶段</span></th><th scope="col">RMSE ↓</th><th scope="col">R² ↑</th></tr></thead><tbody><tr><th scope="row"><span class="en-only" lang="en">ReLU · 7 inputs</span><span class="zh-only" lang="zh-CN">ReLU · 七输入</span></th><td>7.609</td><td>0.237</td></tr><tr><th scope="row"><span class="en-only" lang="en">Switch to Tanh</span><span class="zh-only" lang="zh-CN">改用 Tanh</span></th><td>7.905</td><td>0.174</td></tr><tr><th scope="row"><span class="en-only" lang="en">Omit GTEP · 6 inputs</span><span class="zh-only" lang="zh-CN">去掉 GTEP · 六输入</span></th><td>8.087</td><td>0.139</td></tr><tr class=chosen><th scope="row"><span class="en-only" lang="en">Refit on 2014 + early 2015</span><span class="zh-only" lang="zh-CN">改用 2014 + 2015 前半段训练</span></th><td>7.294</td><td>0.300</td></tr></tbody></table></div>
+<p class="subtext"><span class="en-only" lang="en">The highlighted row has the lowest RMSE in this four-stage comparison.</span><span class="zh-only" lang="zh-CN">高亮行为这四个阶段中 RMSE 最低的一组。</span></p>
+</div>
+<aside class="design-panel summary-note">
+<h3><span class="en-only" lang="en">Lowest cross-year RMSE</span><span class="zh-only" lang="zh-CN">跨年对照最低 RMSE</span></h3>
+<p class="summary-score"><strong>7.265</strong> RMSE <span>·</span> <strong>0.512</strong> R²</p>
+<p class="subtext"><span class="en-only" lang="en">Six-input Tanh · five whole-year holdouts × three seeds.</span><span class="zh-only" lang="zh-CN">六输入 Tanh · 五个留出年份 × 三个种子。</span></p>
+<p class="subtext"><span class="en-only" lang="en">Same-run ReLU baseline: 7.599 RMSE, 0.467 R².</span><span class="zh-only" lang="zh-CN">同轮重跑的 ReLU 基线：RMSE 7.599、R² 0.467。</span></p>
+<p class="subtext"><span class="en-only" lang="en">The main seven-input model’s single-seed late-2015 score was 7.244 RMSE and 0.309 R².</span><span class="zh-only" lang="zh-CN">主线七输入模型在后半段的单种子成绩：RMSE 7.244、R² 0.309。</span></p>
+</aside>
+</div>
+<p class="subtext summary-sources"><span class="en-only" lang="en">RMSE in mg/m³.</span><span class="zh-only" lang="zh-CN">RMSE 单位为 mg/m³。</span> <a href="https://github.com/HARROLDX/ME276ds-NOx-Project/blob/fa6e355eae1fd54c7fcca9cbdc61ceda8571fb0c/results/keras-course/final-stage-evaluation/aggregated_results.csv"><span class="en-only" lang="en">Test results</span><span class="zh-only" lang="zh-CN">后期测试结果</span> ↗</a> · <a href="https://github.com/HARROLDX/ME276ds-NOx-Project/blob/fa6e355eae1fd54c7fcca9cbdc61ceda8571fb0c/results/keras-course/cross-year-final-comparison/overall_results.csv"><span class="en-only" lang="en">Cross-year results</span><span class="zh-only" lang="zh-CN">跨年结果</span> ↗</a></p>
 </section>
 </main><footer>276ds-group3 · ME276DS · Fall 2026</footer></body></html>
