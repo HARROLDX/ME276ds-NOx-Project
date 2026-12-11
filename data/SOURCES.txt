@@ -1,0 +1,19 @@
+Raw data: UCI Gas Turbine CO and NOx Emission Data Set (2019).
+DOI: https://doi.org/10.24432/C5WC95
+License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+The five original annual CSVs are unchanged. manifest.json records their checksums.
+
+three_windows.csv contains the original Keras course baselines for three training windows.
+validation_baselines.csv and fixed_models.json support the four-family baseline comparison.
+sensor-grid.csv, l2-sweep.csv, cross-year.csv and selection.json record the new experiments
+run with TensorFlow/Keras on a Linux server CPU. tree-validation.csv records the two tree searches.
+Chronological rows are scored on the 2015 half named in the split. Cross-year rows name the
+held-out year in split. The report, presentation and accompanying result tables use these records.
+RMSE and MAE are in mg/m³. R² is dimensionless. See the notebooks for model configuration
+and reproduction. The MLP follows the Dense regression pattern from E178/ME276DS HW5.
+
+The activation-comparison, backward-feature-selection, and recent-window-comparison
+folders record the early-2015 development runs. final-stage-evaluation records
+the four late-2015 refits; cross-year-final-comparison records the paired A/B/C runs.
+The individual results retain the random seeds. The summary tables report seed means
+and, where included, sample standard deviations.
